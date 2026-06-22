@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Louisiana Contractor License Study Course | LSLBC 2026</title>
+  <meta name="description" content="Free flashcards and practice quiz for the Louisiana State Licensing Board for Contractors (LSLBC) exam. Covers Business & Law, Building Construction, OSHA, Codes, and Louisiana-specific topics." />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #0F1923;
+      color: #E8EDF2;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+    button { font-family: inherit; cursor: pointer; }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: #0F1923; }
+    ::-webkit-scrollbar-thumb { background: #2A4060; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3A5080; }
+    .flip-card {
+      transition: background 0.25s, border-color 0.25s, transform 0.15s;
+    }
+    .flip-card:active { transform: scale(0.985); }
+    .ans-btn { transition: background 0.18s, border-color 0.18s, color 0.18s; }
+    .ans-btn:hover:not(:disabled) { filter: brightness(1.1); }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .fade-in { animation: fadeIn 0.2s ease; }
+    @media (max-width: 480px) {
+      .quiz-grid { grid-template-columns: 1fr !important; }
+    }
+  </style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel">
+const { useState, useCallback } = React;
+
+/* ─── DATA ─────────────────────────────────────────────────── */
+const MODULES = [
+  {
+    id: "biz", title: "Business & Law", sub: "Licensing · Lien Law · Contracts · Tax",
+    icon: "⚖️", color: "#4A90D9",
+    cards: [
+      { q: "What project value triggers a commercial contractor license in Louisiana?", a: "$50,000 or more", d: "The LSLBC requires licensing for all commercial construction projects valued at $50,000 or more." },
+      { q: "What project value requires a residential contractor license in Louisiana?", a: "$75,000 or more (new construction)", d: "New 1-to-4 family dwelling construction valued at $75,000+ requires a residential contractor license." },
+      { q: "What is the Home Improvement Contractor (HIC) registration range?", a: "$7,500 to $74,999 for residential remodeling", d: "HIC registration covers residential remodeling between $7,500–$74,999. No trade exam required — only the online B&L course." },
+      { q: "What is the minimum passing score on all Louisiana contractor exams?", a: "70%", d: "All LSLBC exams require a minimum 70% to pass. You see your score immediately at the PSI testing center." },
+      { q: "Who administers Louisiana contractor trade exams as of August 5, 2025?", a: "PSI Services LLC", d: "PSI took over exam administration on August 5, 2025. Locations: Baton Rouge, Bossier City, Harahan, Lake Charles, Shreveport, and remote proctoring." },
+      { q: "How many questions are on the Building Construction trade exam?", a: "80 questions, multiple choice, 3-hour time limit", d: "Topics: Sitework, Concrete, Masonry, Metals, Carpentry, Thermal & Moisture, Doors & Windows, Finishes, Safety, Plan Reading & Estimating." },
+      { q: "What is the format of the Louisiana Business & Law exam?", a: "50 questions, 2.5 hours, open book", d: "Topics: licensing statutes, lien law, tax withholding, contract clauses, and OSHA. You may bring tabbed reference books — permanent tabs only, no Post-it notes." },
+      { q: "What is the current exam fee in Louisiana?", a: "$175 per exam (as of August 5, 2025)", d: "Fees increased to $175 when PSI took over exam administration. $120 was the prior fee." },
+      { q: "How long must you wait to retake a failed Louisiana contractor exam?", a: "30 days", d: "Applicants must wait a full 30 days before scheduling a retake with PSI." },
+      { q: "What minimum net worth is required for a Louisiana commercial or residential contractor license?", a: "$10,000 minimum net worth", d: "A financial statement must show at least $10,000 net worth, current within 12 months of the application date." },
+      { q: "What insurance is required for a Louisiana residential contractor license?", a: "General liability ($100,000 min) + workers' compensation for employees", d: "Proof of both types of insurance must be submitted with the application to the LSLBC." },
+      { q: "What states have reciprocity agreements with Louisiana for contractor licensing?", a: "Alabama, Arkansas, Georgia, Mississippi, North Carolina, South Carolina, Tennessee", d: "Reciprocity applicants must still pass the Louisiana Business & Law exam and meet all financial requirements." },
+      { q: "What is the lien filing deadline under Louisiana's Private Works Act?", a: "45 days", d: "Subcontractors and suppliers must file a Notice of Claim of Lien within 45 days of last furnishing work or materials. This is one of the most-tested B&L facts." },
+      { q: "What is retainage in a construction contract?", a: "A percentage (typically 10%) withheld from contractor payments until project completion", d: "Retainage protects the owner. Louisiana's Private Works Act governs retainage caps and release procedures." },
+      { q: "What is the penalty for unlicensed contractor work in Louisiana?", a: "Fine up to 10% of the contract value, plus possible additional court fines for damages", d: "LSLBC enforces vigorously and posts all enforcement actions publicly on lslbc.louisiana.gov." },
+      { q: "Is the NASCLA exam accepted in Louisiana?", a: "Yes — for the trade portion only. The Louisiana B&L exam is always still required.", d: "Louisiana accepts the NASCLA Accredited Commercial Building Contractor Exam for the trade portion. The state-specific B&L module is mandatory for all applicants." },
+      { q: "What is a Notice of Contract under Louisiana's Private Works Act?", a: "A document filed in public records that limits lien claims to the contract price and protects the owner", d: "Filing a Notice of Contract before work begins is a key protective step for property owners in Louisiana." },
+      { q: "What is a 'qualifying party' in Louisiana contractor licensing?", a: "The individual who passes the required exams and legally qualifies the company for its license", d: "Every licensed contracting company must have a designated qualifying party on record with LSLBC." },
+      { q: "What is substantial completion in a construction contract?", a: "When work is complete enough for the owner's intended purpose — triggers warranty periods and final retainage release", d: "Punch list items may remain after substantial completion, but the owner can use the facility." },
+      { q: "What background check does Louisiana require for contractor license applicants?", a: "A Background Financial Investigation — LSLBC charges a $60 fee", d: "This is a financial investigation conducted by LSLBC itself, not a traditional criminal background check." },
+    ]
+  },
+  {
+    id: "osha", title: "OSHA & Job Safety", sub: "Fall Protection · Scaffolding · Hazard Communication",
+    icon: "🦺", color: "#E8A020",
+    cards: [
+      { q: "What is OSHA Subpart L?", a: "Scaffolding standards for construction", d: "29 CFR 1926 Subpart L covers scaffold design, erection, use, load capacity, and inspection requirements." },
+      { q: "What is OSHA Subpart M?", a: "Fall protection standards for construction", d: "Covers guardrail systems, safety nets, and personal fall arrest systems (PFAS)." },
+      { q: "At what height must fall protection be provided in general construction?", a: "6 feet or more above a lower level", d: "OSHA 29 CFR 1926.502. This is one of the most frequently tested OSHA numbers on the Louisiana exam." },
+      { q: "What load capacity must scaffolds support?", a: "At least 4 times the maximum intended load", d: "Scaffolds must be designed by a qualified person and capable of supporting their own weight plus 4× the intended load." },
+      { q: "What is a Safety Data Sheet (SDS)?", a: "A document providing hazard, handling, storage, and emergency response information for chemicals", d: "Formerly called MSDS. Required under OSHA's Hazard Communication Standard (HazCom / Right-to-Know Law)." },
+      { q: "What is the proper setup angle for an extension ladder?", a: "4:1 ratio — 1 foot out for every 4 feet of height (75-degree angle)", d: "The 'belt buckle rule': when standing upright with arms extended, your hands should reach the ladder rung at shoulder height." },
+      { q: "How far must a portable ladder extend above a landing surface?", a: "At least 3 feet above the landing", d: "This minimum extension provides a handhold when stepping on or off. Required by OSHA 1926.1053." },
+      { q: "What is a 'competent person' under OSHA?", a: "Someone capable of identifying hazardous conditions with the knowledge and authority to take corrective measures", d: "Competent person designation is required for excavation, scaffolding, fall protection plans, and other OSHA programs." },
+      { q: "How often must portable fire extinguishers be inspected?", a: "Monthly visual check + annual maintenance inspection", d: "Tags showing inspection dates must be attached. Extinguishers must be accessible, fully charged, and properly mounted." },
+      { q: "What is the minimum illumination for general construction work areas?", a: "5 foot-candles", d: "Per OSHA Table D-3 (29 CFR 1926.56). First-aid stations and offices require 30 foot-candles." },
+      { q: "What is lockout/tagout (LOTO)?", a: "A procedure to isolate equipment from all hazardous energy sources before maintenance or servicing", d: "Prevents unexpected energization. All energy sources — electrical, hydraulic, pneumatic, stored gravity — must be isolated and locked." },
+      { q: "Within how many hours must a work-related fatality be reported to OSHA?", a: "8 hours", d: "In-patient hospitalizations must be reported within 24 hours. Reports go to the OSHA area office or 1-800-321-OSHA." },
+      { q: "What is the OSHA 300 log?", a: "The log of work-related injuries and illnesses — required for employers with 11 or more employees", d: "The 300A summary must be certified and posted from February 1 through April 30 each year, even with no incidents." },
+      { q: "What PPE is required when working with wet concrete?", a: "Chemical-resistant gloves, eye protection, and waterproof boots — concrete is highly caustic", d: "Portland cement is alkaline (pH ~12–13). Extended skin contact without protection can cause severe third-degree chemical burns." },
+      { q: "What hard hat class protects against electrical hazards?", a: "Class E (Electrical) — rated up to 20,000 volts", d: "Class G = General use (2,200V). Class C = Conductive (no electrical protection). Always use Class E near energized equipment." },
+      { q: "What is a Job Hazard Analysis (JHA)?", a: "A systematic process to identify, analyze, and control hazards associated with specific job tasks before work begins", d: "Also called a Job Safety Analysis (JSA). Required documentation for high-hazard tasks on Louisiana commercial job sites." },
+    ]
+  },
+  {
+    id: "concrete", title: "Concrete & Foundations", sub: "Footings · Slabs · Mix Design · Reinforcement",
+    icon: "🏗️", color: "#7C6A8A",
+    cards: [
+      { q: "How does the water-cement (w/c) ratio affect concrete strength?", a: "Lower ratio = stronger, more durable concrete. Higher ratio = weaker concrete with more cracking.", d: "Typical structural concrete w/c is 0.40–0.50. Excess water dramatically reduces compressive strength." },
+      { q: "What is a slump test and what does it measure?", a: "It measures fresh concrete consistency — how many inches a cone of concrete settles after the mold is removed", d: "Typical slump for structural work is 3–5 inches. Higher slump = more fluid mix (which may indicate too much water)." },
+      { q: "What is air entrainment in concrete?", a: "Microscopic air bubbles intentionally added to improve freeze-thaw resistance and workability", d: "Improves workability in Louisiana's summer heat. Required in cold climates for freeze protection." },
+      { q: "What causes efflorescence on concrete or masonry surfaces?", a: "Water-soluble salts migrating to the surface and crystallizing as the water evaporates", d: "Appears as white staining. Mainly aesthetic but can signal underlying moisture infiltration problems." },
+      { q: "What is the minimum rebar cover for concrete exposed to weather?", a: "1.5 inches for #5 bar and smaller; 2 inches for bars larger than #5", d: "Cover protects reinforcement from corrosion. In Louisiana's coastal salt air, consider increasing cover or using epoxy-coated rebar." },
+      { q: "What is the standard 28-day compressive strength (f'c) for residential vs. commercial concrete?", a: "Residential: 2,500–3,000 psi. Commercial: 4,000 psi or higher.", d: "Concrete strength is always specified and measured at 28 days after the pour." },
+      { q: "What is a spread footing?", a: "A wide, flat foundation element that distributes a column or wall load over a larger soil bearing area", d: "The most common footing type. Width is determined by the allowable soil bearing capacity at the site." },
+      { q: "What is the purpose of a vapor barrier under a concrete slab?", a: "To prevent soil moisture from migrating upward through the concrete slab", d: "Typically a 6-mil or 10-mil polyethylene sheet placed directly under the slab before the concrete pour." },
+      { q: "What is concrete hydration?", a: "The chemical reaction between cement and water that hardens concrete — not a drying process", d: "Concrete must stay moist during curing to continue the hydration reaction and reach its design strength." },
+      { q: "What is consolidation of concrete and why does it matter?", a: "Using a vibrator to eliminate air voids and ensure concrete fully encapsulates all rebar", d: "Poor consolidation creates honeycombs (voids) that seriously weaken the structure. Over-vibration causes segregation." },
+      { q: "What is hydrostatic uplift pressure and why is it critical in Louisiana?", a: "The upward pressure of groundwater on slabs and foundations — critical due to Louisiana's high water table", d: "Louisiana's low elevation and high water table require slab tie-downs, drainage systems, or deep pile foundations to counteract uplift." },
+      { q: "What is a cold joint in concrete?", a: "A plane of weakness where fresh concrete is placed against concrete that has already hardened and set", d: "Cold joints reduce structural integrity and waterproofness. Avoid by placing concrete continuously or using proper bonding agents." },
+    ]
+  },
+  {
+    id: "framing", title: "Carpentry & Framing", sub: "Wood Framing · Headers · Sheathing · Connectors",
+    icon: "🪵", color: "#8B5E3C",
+    cards: [
+      { q: "What is a jack stud (trimmer stud)?", a: "A short stud that directly supports the header above a door or window opening", d: "Jack studs run from the bottom plate to the underside of the header, transferring header loads down to the foundation." },
+      { q: "What is a king stud?", a: "A full-height stud running from the bottom plate to the top plate directly alongside the jack stud", d: "King studs provide lateral support to the opening and are face-nailed to the jack studs." },
+      { q: "What is a cripple stud?", a: "A short stud above a header or below a rough sill in a door or window opening", d: "Above the header: carries load from top plate to header. Below the sill: carries load from rough sill to bottom plate." },
+      { q: "What is standard wall stud spacing?", a: "16 inches on center (24\" OC for advanced framing techniques)", d: "16\" OC is standard for load-bearing walls. Panel sheathing joints must align with stud centers." },
+      { q: "What is a double top plate used for in wood framing?", a: "To distribute loads and tie wall sections together at corners, splices, and intersections", d: "The upper plate laps over the lower at corners and wall intersections, providing a continuous structural element." },
+      { q: "What is OSB (Oriented Strand Board)?", a: "Engineered wood panels made from compressed wood strands — the most common wall and roof sheathing material", d: "OSB provides structural diaphragm action when nailed to framing per the code-required nailing schedule." },
+      { q: "What is hurricane strapping and why is it critical in Louisiana?", a: "Metal connectors that tie roof members to walls and walls to foundations to resist wind uplift forces", d: "Essential in Louisiana's extreme wind zones. Simpson H2.5 rafter ties, H10A, and hold-downs at shear walls are common." },
+      { q: "What is a rim joist (band joist)?", a: "The perimeter joist that closes off the floor framing system and ties all floor joists together", d: "Rim joists run perpendicular to floor joists and are critical for lateral load transfer in platform framing." },
+      { q: "What is fire blocking in wood-frame construction?", a: "Horizontal framing members installed in stud bays to stop fire from traveling through concealed spaces", d: "Required at ceiling/floor levels and at 10-foot vertical intervals in stud bays per IRC Section R302.11." },
+      { q: "What is the difference between a ridge board and a ridge beam?", a: "Ridge board = non-structural piece aligning opposing rafters. Ridge beam = structural element supporting roof load without collar ties.", d: "When rafters are not tied at the wall plate (cathedral ceiling), a structural ridge beam is required to resist outward thrust on walls." },
+      { q: "What is the minimum bearing length for a wood joist on a wall or beam?", a: "1.5 inches minimum per IRC", d: "Insufficient bearing causes crushing or splitting at the connection point, leading to structural failure." },
+      { q: "What is blocking in wood framing?", a: "Short lumber pieces installed between joists or studs to prevent rotation, transfer loads, and provide nailing", d: "Required at bearing points, at intervals per code, and in shear walls to transfer diaphragm forces to the structure below." },
+    ]
+  },
+  {
+    id: "thermal", title: "Thermal & Moisture", sub: "Insulation · Waterproofing · Roofing · Flashing",
+    icon: "🌧️", color: "#2E7D32",
+    cards: [
+      { q: "What is R-value?", a: "A measure of a material's resistance to heat flow — higher R-value = better insulation performance", d: "Louisiana is IECC Climate Zone 2. Minimum requirements: walls R-13, attic R-38 to R-49." },
+      { q: "Where should a vapor retarder be placed in Louisiana's hot-humid climate?", a: "On the exterior/warm side of insulation — in Louisiana, the outside is the warm side in summer", d: "Louisiana is a mixed-humid climate (Zone 2). Proper placement prevents condensation within the wall assembly." },
+      { q: "What is flashing and where is it used?", a: "Thin material (metal, rubber, or composite) directing water away from building penetrations and transitions", d: "Used at roof valleys, chimneys, window and door heads, and roof-to-wall intersections. Improper flashing is a top cause of water damage." },
+      { q: "What is a weep screed?", a: "A metal trim accessory at the base of stucco or cementitious siding that allows trapped moisture to drain out", d: "Critical for moisture management in Louisiana's high-humidity climate, where hydrostatic pressure can drive water into wall cavities." },
+      { q: "What is ice and water shield?", a: "A self-adhering waterproof membrane installed under roofing at eaves, valleys, and around chimneys", d: "Required in many Louisiana jurisdictions at roof eaves and valleys due to hurricane wind-driven rain exposure." },
+      { q: "What is the minimum roof slope for standard asphalt shingles?", a: "4:12 for standard installation; 2:12 minimum with a doubled underlayment application", d: "Below 2:12, shingles are not appropriate — use TPO, EPDM, or built-up roofing for low-slope applications." },
+      { q: "What is EPDM roofing?", a: "Ethylene Propylene Diene Monomer — a synthetic rubber membrane used on flat and low-slope roofs", d: "Common on commercial buildings in Louisiana. Must be fully adhered with lapped, sealed seams. Lifespan 20+ years when properly installed." },
+      { q: "What is a cricket (saddle) on a roof?", a: "A small peaked structure built behind a wide chimney or HVAC curb to divert water around the obstruction", d: "Required by code when a chimney or similar obstruction exceeds 30 inches wide perpendicular to the ridge." },
+      { q: "What is the purpose of a drip edge on a roof?", a: "A metal strip along roof edges that channels water into gutters and away from the fascia to prevent rot", d: "Installed along eaves before underlayment; along rakes over underlayment. Required by IRC Section R905.2.8.5." },
+      { q: "What is the minimum attic ventilation ratio per IRC?", a: "1 sq ft net free vent area per 150 sq ft of attic floor space (or 1:300 if a vapor retarder is installed)", d: "Louisiana's extreme summer heat makes proper attic ventilation essential. It can reduce cooling loads by 10–15% and prevent moisture damage." },
+      { q: "What is house wrap (building wrap / WRB)?", a: "A water-resistive barrier that blocks liquid water from entering walls while allowing water vapor to escape", d: "Tyvek and Typar are common examples. Required behind all exterior cladding per IRC R703.1." },
+    ]
+  },
+  {
+    id: "codes", title: "Plan Reading & Building Code", sub: "Drawings · IBC/IRC · Occupancy · ASCE 7 · Flood",
+    icon: "📐", color: "#546E7A",
+    cards: [
+      { q: "What does 'NTS' mean on a construction drawing?", a: "Not to Scale — do not use this drawing for measurements", d: "Always verify the stated drawing scale before measuring. NTS is common on detail drawings where exact proportions are not represented." },
+      { q: "What does 'TYP' mean on a construction drawing?", a: "Typical — this detail or dimension applies to all similar conditions unless noted otherwise", d: "If 'TYP' appears on one bolt connection, that same connection applies to all identical locations on the project." },
+      { q: "What is a reflected ceiling plan (RCP)?", a: "A drawing showing the ceiling layout as if mirrored from the floor upward — shows lighting, HVAC, sprinklers, and ceiling grid", d: "Used by electricians, HVAC contractors, and ceiling installers to coordinate all overhead work." },
+      { q: "What building code does Louisiana use?", a: "The Louisiana State Uniform Construction Code (LSUCC) — based on the IBC (commercial) and IRC (residential)", d: "Maintained by the Louisiana State Uniform Construction Code Council. Local jurisdictions may adopt stricter, but not less restrictive, standards." },
+      { q: "What are the main IBC occupancy classification groups?", a: "A=Assembly, B=Business, E=Educational, I=Institutional, R=Residential, S=Storage, U=Utility", d: "Occupancy classification drives exit requirements, fire-resistance ratings, sprinkler requirements, and allowable construction types." },
+      { q: "What is a Certificate of Occupancy (CO)?", a: "An official document from the local jurisdiction confirming the building is safe and legally approved for occupancy", d: "Cannot be issued until all inspections are passed and all code requirements are met. Occupying without a CO is a code violation." },
+      { q: "What is ASCE 7?", a: "The standard for Minimum Design Loads and Associated Criteria for Buildings — covers wind, seismic, snow, and other structural loads", d: "Louisiana uses ASCE 7 for all structural design. Coastal Louisiana has some of the highest design wind speeds in the continental US." },
+      { q: "What is ASCE 7 Exposure Category D?", a: "The highest wind exposure category — applies to flat coastal areas within 1,500 feet of open water", d: "Much of coastal Louisiana is Exposure D. Construction in these areas must meet significantly higher wind load design requirements." },
+      { q: "What is FEMA P-55 (Coastal Construction Manual)?", a: "FEMA's comprehensive guide for flood- and wind-resistant construction in coastal areas", d: "Covers foundation types, flood openings, breakaway walls, and elevated construction. A major study topic for Louisiana exams." },
+      { q: "What is Base Flood Elevation (BFE)?", a: "The flood elevation with a 1% annual chance of being reached or exceeded (also called the '100-year flood' level)", d: "Structures in Louisiana's Special Flood Hazard Areas must be built at or above BFE per NFIP and local ordinances." },
+      { q: "What is a Special Flood Hazard Area (SFHA)?", a: "High-risk FEMA flood zones (Zones AE, VE, etc.) with a 1% annual flood probability, shown on FIRM maps", d: "Building in SFHAs requires local permits, flood-resistant materials, and construction at minimum elevation above BFE." },
+      { q: "What does CSI MasterFormat Division 03 cover?", a: "Concrete", d: "Key MasterFormat divisions: 01=General Requirements, 03=Concrete, 04=Masonry, 05=Metals, 06=Wood/Plastics, 07=Thermal & Moisture, 09=Finishes." },
+    ]
+  },
+  {
+    id: "estimating", title: "Estimating & Project Mgmt", sub: "Bidding · Contracts · Scheduling · Change Orders",
+    icon: "📊", color: "#6A1B9A",
+    cards: [
+      { q: "What is the difference between a lump sum and a unit price contract?", a: "Lump sum = one fixed total price for all work. Unit price = price per measured unit; total adjusts based on final quantities.", d: "Unit price contracts are best when quantities are uncertain at bid time (earthwork, utility installation)." },
+      { q: "What is a change order?", a: "A written amendment to the original contract authorizing changes in scope, price, and/or schedule", d: "Always secure a signed change order in writing before starting changed work. Verbal agreements are not enforceable in Louisiana." },
+      { q: "What is a bid bond?", a: "A surety bond guaranteeing the bidder will execute the contract if awarded the project", d: "Typically 5–10% of the bid price. If the low bidder refuses to sign, the bond compensates the owner for the cost difference to the next bidder." },
+      { q: "What is a performance bond?", a: "A surety bond guaranteeing the contractor will complete the project in accordance with the contract terms", d: "Protects the owner if the contractor defaults or fails to perform. Required on most public projects over $100,000 (Miller Act)." },
+      { q: "What is a payment bond?", a: "A surety bond guaranteeing the contractor will pay all subcontractors, suppliers, and laborers on the project", d: "Protects lower-tier parties from non-payment. Required on federal projects over $100,000 under the federal Miller Act." },
+      { q: "What is the critical path in project scheduling?", a: "The longest sequence of dependent tasks that determines the minimum possible project duration", d: "Any delay on the critical path delays the entire project. Tasks not on the critical path have available float (slack)." },
+      { q: "What is float (slack) in project scheduling?", a: "The amount of time a non-critical activity can be delayed without delaying the overall project completion date", d: "Critical path activities always have zero float. Managing float effectively is essential to keeping a project on schedule." },
+      { q: "What is overhead in construction estimating?", a: "Indirect costs not tied to a specific work item — includes office rent, equipment, insurance, and project supervision", d: "Divided into general overhead (company-wide) and project overhead (job-specific costs like a site trailer or project manager)." },
+      { q: "What is the difference between markup and margin in construction pricing?", a: "Markup = profit as a percentage of cost. Margin = profit as a percentage of the selling price.", d: "A 25% markup on a $100 cost = $125 selling price. That same $25 profit is only a 20% margin. Confusing these is a costly bidding mistake." },
+      { q: "What is an AIA G702 / G703 Application for Payment?", a: "Standard contractor progress payment forms — G703 is the Schedule of Values showing % complete by line item", d: "The Schedule of Values tracks percent complete per line item each billing period and is used to calculate payment due." },
+      { q: "What are liquidated damages in a construction contract?", a: "A pre-agreed dollar amount per day the contractor owes the owner for each day past the contracted completion date", d: "Liquidated damages must be a reasonable pre-estimate of actual damages — courts will reject them if they function as a penalty." },
+      { q: "What is a preliminary notice (pre-lien notice)?", a: "Notice from subcontractors or suppliers to preserve their legal right to file a lien — required before lien rights can be exercised", d: "Under Louisiana's Private Works Act, notices must be filed within specific deadlines or lien rights are permanently lost." },
+    ]
+  },
+  {
+    id: "la", title: "Louisiana-Specific Topics", sub: "Wind · Flood · Coastal · Mold · Act 422 · Roofing Law",
+    icon: "🌊", color: "#00838F",
+    cards: [
+      { q: "What did Act 422 (effective August 1, 2025) change for roofing contractors?", a: "Now requires ALL roofing contractors to be separately licensed by LSLBC regardless of project size or value", d: "Prior threshold exemptions were eliminated entirely. Any roofing work in Louisiana — regardless of dollar amount — now requires a LSLBC license." },
+      { q: "What are Louisiana's design wind speeds for coastal areas under ASCE 7?", a: "Up to 150 mph design wind speed in the most exposed coastal parishes", d: "Louisiana's coastline is among the highest wind speed zones in the continental US. Always consult ASCE 7 wind maps for the specific parish and distance from water." },
+      { q: "What is FEMA Zone VE and what does it require for construction?", a: "The highest-risk coastal flood zone with wave action — requires open pile or pier foundations to allow wave passthrough", d: "Buildings must be elevated above BFE on open foundations. Enclosed space below BFE requires breakaway walls. Solid foundations are prohibited." },
+      { q: "What is a breakaway wall in coastal flood construction?", a: "A foundation wall in Zone VE that is engineered to fail under flood and wave pressure without damaging the elevated structure above", d: "Required in Zone VE for any enclosures below BFE. Must fail at less than 20 psf lateral force so waves pass through without compromising the structure." },
+      { q: "What mold remediation training is required for the Louisiana Mold Remediator license?", a: "24 hours of mold remediation training + 4 hours of unfair trade practices and consumer protection training", d: "Mold remediation is the only Louisiana contractor classification that requires documented training hours as part of the license application." },
+      { q: "How does Louisiana's high water table affect foundation design?", a: "Creates hydrostatic uplift pressure on slabs and foundations — requiring pile foundations, slab tie-downs, or active drainage systems", d: "Many Louisiana properties use elevated wood-frame or pier-and-beam foundations to avoid groundwater uplift problems common with slab-on-grade construction." },
+      { q: "What corrosion protection is required in coastal Louisiana construction?", a: "Stainless steel, hot-dip galvanized, or epoxy-coated fasteners; pressure-treated lumber; corrosion-resistant connectors", d: "Salt air within 3,000 feet of salt water requires corrosion-resistant fasteners per ICC standards. This topic appears regularly on the Louisiana trade exam." },
+      { q: "What is freeboard and what does Louisiana recommend?", a: "Extra elevation above Base Flood Elevation (BFE) — Louisiana communities typically require 1 to 2 feet of freeboard", d: "FEMA and the NFIP encourage freeboard. Communities with freeboard requirements earn flood insurance premium discounts through the Community Rating System (CRS)." },
+      { q: "What payroll withholding obligations do Louisiana contractors have?", a: "Contractors must withhold and report taxes with the Louisiana Workforce Commission for employees and unregistered subcontractors", d: "Tested on the B&L exam — prime contractors have tax withholding obligations for any workers who are not independently registered with the state of Louisiana." },
+      { q: "What is the Louisiana State Uniform Construction Code (LSUCC)?", a: "Louisiana's statewide building code based on the IBC and IRC, administered by the Louisiana State Uniform Construction Code Council", d: "Municipalities may adopt stricter codes, but no jurisdiction may adopt standards less restrictive than the LSUCC." },
+    ]
+  },
+];
+
+const QUIZ = [
+  { q: "What is the minimum passing score on Louisiana contractor exams?", o: ["65%","70%","75%","80%"], a: 1 },
+  { q: "How many questions are on the Louisiana Building Construction trade exam?", o: ["50","65","80","100"], a: 2 },
+  { q: "What project value requires a commercial contractor license in Louisiana?", o: ["$25,000","$40,000","$50,000","$75,000"], a: 2 },
+  { q: "Under the Louisiana Private Works Act, lien claims must be filed within:", o: ["30 days","45 days","60 days","90 days"], a: 1 },
+  { q: "OSHA requires fall protection in general construction at heights of:", o: ["4 feet","5 feet","6 feet","10 feet"], a: 2 },
+  { q: "OSHA Subpart M covers:", o: ["Scaffolding","Electrical safety","Fall protection","Excavation and trenching"], a: 2 },
+  { q: "In concrete, a lower water-cement (w/c) ratio produces:", o: ["More workable mix","Stronger, more durable concrete","Faster initial setting","More air voids"], a: 1 },
+  { q: "'NTS' on a construction drawing means:", o: ["No Trade Stamp","Not to Scale","Normal Tensile Strength","Net Total Square footage"], a: 1 },
+  { q: "How long must you wait to retake a failed Louisiana contractor exam?", o: ["14 days","21 days","30 days","60 days"], a: 2 },
+  { q: "What is the minimum net worth for a Louisiana commercial contractor license?", o: ["$5,000","$10,000","$25,000","$50,000"], a: 1 },
+  { q: "Act 422 (August 2025) expanded licensing requirements for which trade?", o: ["Electrical","Plumbing","Roofing","HVAC"], a: 2 },
+  { q: "A performance bond protects:", o: ["Contractor from non-payment","Owner if the contractor defaults","Subcontractor's lien rights","The bonding company from loss"], a: 1 },
+  { q: "In project scheduling, 'float' means:", o: ["Markup added to the bid","Time a task can slip without delaying the project","Equipment rental buffer days","Profit margin reserve"], a: 1 },
+  { q: "A jack stud (trimmer stud) in wood framing:", o: ["Runs full height between plates","Supports the header above an opening","Acts as fire blocking","Caps the top of a wall"], a: 1 },
+  { q: "ASCE 7 Exposure Category D applies to:", o: ["Dense urban areas","Suburban residential areas","Open flat terrain inland","Coastal areas within 1,500 ft of open water"], a: 3 },
+  { q: "FEMA Zone VE requires buildings to be constructed on:", o: ["Concrete slab on grade","Basement foundations","Open pile or pier foundations","Grade beams with slab"], a: 2 },
+  { q: "Retainage in a construction contract is:", o: ["A fee for submitting late bids","A percentage withheld until project completion","The contractor's markup","Bond and insurance cost"], a: 1 },
+  { q: "A portable ladder must extend how far above a landing surface?", o: ["1 foot","2 feet","3 feet","4 feet"], a: 2 },
+  { q: "The Louisiana Business & Law exam is:", o: ["Closed book, 50 questions, 1 hour","Open book, 50 questions, 2.5 hours","Open book, 80 questions, 3 hours","Closed book, 100 questions"], a: 1 },
+  { q: "Who administers Louisiana contractor trade exams as of August 5, 2025?", o: ["Pearson VUE","Prometric","PSI Services LLC","NASCLA directly"], a: 2 },
+  { q: "'TYP' on a construction drawing means:", o: ["Type of material required","Typical — applies to all similar conditions","Total Yield Point","Temperature and Pressure"], a: 1 },
+  { q: "Scaffolds must support at least how many times their intended load?", o: ["2×","3×","4×","5×"], a: 2 },
+  { q: "A cricket (saddle) on a roof is used to:", o: ["Ventilate the attic space","Divert water around a wide chimney or obstruction","Support the ridge board","Cover a valley flashing"], a: 1 },
+  { q: "A bid bond guarantees that the bidder will:", o: ["Pay all subcontractors","Complete the project on time","Enter into the contract if awarded","Maintain required insurance"], a: 2 },
+  { q: "The minimum roof slope for standard asphalt shingle installation is:", o: ["1:12","2:12","4:12","6:12"], a: 2 },
+];
+
+/* ─── CONSTANTS ─────────────────────────────────────────────── */
+const C = {
+  bg: "#0F1923", panel: "#1B2E4A", border: "#2A4060",
+  text: "#E8EDF2", muted: "#8FA0B0", gold: "#C9A227",
+};
+
+/* ─── APP ────────────────────────────────────────────────────── */
+export default function App() {
+  const [screen, setScreen] = useState("home");
+  const [selMod, setSelMod] = useState(null);
+  const [cardIdx, setCardIdx] = useState(0);
+  const [flipped, setFlipped] = useState(false);
+  const [mastered, setMastered] = useState({});
+  const [done, setDone] = useState({});
+  const [quizIdx, setQuizIdx] = useState(0);
+  const [selAns, setSelAns] = useState(null);
+  const [answered, setAnswered] = useState(false);
+  const [results, setResults] = useState([]);
+
+  const mod = selMod !== null ? MODULES[selMod] : null;
+  const card = mod ? mod.cards[cardIdx] : null;
+  const totalCards = MODULES.reduce((s, m) => s + m.cards.length, 0);
+  const masteredCount = Object.keys(mastered).length;
+  const quizScore = results.filter(r => r.ok).length;
+  const quizPct = results.length > 0 ? Math.round((quizScore / QUIZ.length) * 100) : 0;
+  const quizPassed = quizPct >= 70;
+
+  const goHome = () => setScreen("home");
+  const openModule = (i) => { setSelMod(i); setScreen("module"); };
+  const startCards = () => { setCardIdx(0); setFlipped(false); setScreen("cards"); };
+  const flipCard = () => setFlipped(f => !f);
+
+  const goNext = () => {
+    if (cardIdx < mod.cards.length - 1) { setCardIdx(c => c + 1); setFlipped(false); }
+    else { setDone(d => ({ ...d, [mod.id]: true })); setScreen("module"); }
+  };
+  const goPrev = () => { if (cardIdx > 0) { setCardIdx(c => c - 1); setFlipped(false); } };
+  const markMastered = () => { setMastered(m => ({ ...m, [`${selMod}-${cardIdx}`]: true })); goNext(); };
+
+  const startQuiz = () => { setQuizIdx(0); setSelAns(null); setAnswered(false); setResults([]); setScreen("quiz"); };
+  const pickAns = (i) => { if (answered) return; setSelAns(i); setAnswered(true); };
+  const nextQ = () => {
+    const r = { q: QUIZ[quizIdx].q, sel: selAns, ans: QUIZ[quizIdx].a, ok: selAns === QUIZ[quizIdx].a };
+    const nr = [...results, r];
+    if (quizIdx < QUIZ.length - 1) { setResults(nr); setQuizIdx(i => i + 1); setSelAns(null); setAnswered(false); }
+    else { setResults(nr); setScreen("results"); }
+  };
+
+  const isMastered = mod ? !!mastered[`${selMod}-${cardIdx}`] : false;
+  const cardProg = mod ? (cardIdx / mod.cards.length) * 100 : 0;
+  const quizProg = (quizIdx / QUIZ.length) * 100;
+
+  /* ── shared styles ── */
+  const navBar = { background: C.panel, padding: "13px 20px", borderBottom: `2px solid ${C.border}`, display: "flex", alignItems: "center", gap: 12, position: "sticky", top: 0, zIndex: 10 };
+  const backBtn = { background: "none", border: "none", color: C.gold, fontSize: 28, lineHeight: 1, padding: 0, cursor: "pointer", display: "flex", alignItems: "center" };
+  const progressBar = (pct, color) => (
+    <div style={{ height: 4, background: C.border }}>
+      <div style={{ height: "100%", width: `${pct}%`, background: color, transition: "width 0.35s ease" }} />
+    </div>
+  );
+  const primaryBtn = (color, label, onClick, style = {}) => (
+    <button onClick={onClick} style={{ background: color, border: "none", color: "#0F1923", borderRadius: 10, padding: "14px 0", fontSize: 14, fontWeight: 800, cursor: "pointer", flex: 1, ...style }}>{label}</button>
+  );
+  const outlineBtn = (label, onClick, disabled = false) => (
+    <button onClick={onClick} disabled={disabled} style={{ background: C.panel, border: `1px solid ${C.border}`, color: disabled ? "#4A6A8A" : C.text, borderRadius: 10, padding: "14px 0", fontSize: 14, fontWeight: 600, cursor: disabled ? "default" : "pointer", flex: 1, opacity: disabled ? 0.45 : 1 }}>{label}</button>
+  );
+
+  /* ═══ HOME ═══════════════════════════════════════════════════ */
+  if (screen === "home") return (
+    <div style={{ background: C.bg, minHeight: "100vh", color: C.text, paddingBottom: 56 }}>
+      {/* Hero */}
+      <div style={{ background: "linear-gradient(145deg,#1A2E48 0%,#0F1923 100%)", borderBottom: `3px solid ${C.gold}`, padding: "36px 20px 28px" }}>
+        <div style={{ maxWidth: 700, margin: "0 auto" }}>
+          <div style={{ fontSize: 11, letterSpacing: "0.2em", color: C.gold, fontWeight: 700, textTransform: "uppercase", marginBottom: 10 }}>LSLBC Exam Prep · 2026</div>
+          <h1 style={{ margin: 0, fontSize: "clamp(22px,5vw,34px)", fontWeight: 900, lineHeight: 1.2 }}>
+            Louisiana Contractor&nbsp;
+            <span style={{ color: C.gold }}>License Study Course</span>
+          </h1>
+          <p style={{ color: C.muted, fontSize: 14, lineHeight: 1.65, marginTop: 12, maxWidth: 560 }}>
+            Complete exam prep for the Louisiana State Licensing Board for Contractors. Covers all tested topics for the Business &amp; Law and Building Construction trade exams.
+          </p>
+          {/* Stats */}
+          <div style={{ display: "flex", gap: 24, marginTop: 22, flexWrap: "wrap" }}>
+            {[[totalCards, "Flashcards"], [MODULES.length, "Modules"], [QUIZ.length, "Quiz Questions"], [masteredCount, "Mastered"]].map(([v, l]) => (
+              <div key={l}>
+                <div style={{ fontSize: 30, fontWeight: 900, color: C.gold, lineHeight: 1 }}>{v}</div>
+                <div style={{ fontSize: 11, color: C.muted, textTransform: "uppercase", letterSpacing: "0.1em", marginTop: 2 }}>{l}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div style={{ maxWidth: 700, margin: "22px auto 0", padding: "0 16px" }}>
+        {/* Quick Facts */}
+        <div style={{ background: C.panel, borderRadius: 14, padding: "16px 20px", border: `1px solid ${C.border}`, marginBottom: 22 }}>
+          <div style={{ fontSize: 12, fontWeight: 700, color: C.gold, textTransform: "uppercase", letterSpacing: "0.15em", marginBottom: 12 }}>📋 Exam Quick Facts</div>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "7px 20px", fontSize: 13, color: C.muted }}>
+            {[["Passing score","70%"],["Trade exam","80 Qs · 3 hrs"],["B&L exam","50 Qs · 2.5 hrs (open book)"],["Exam fee","$175 per exam (PSI)"],["Retake wait","30 days"],["Net worth req.","$10,000 min"],["Lien deadline","45 days (Private Works Act)"],["Background check","$60 financial investigation"]].map(([k,v]) => (
+              <div key={k}>✓ {k}: <strong style={{ color: C.text }}>{v}</strong></div>
+            ))}
+          </div>
+        </div>
+
+        {/* Modules */}
+        <div style={{ fontSize: 12, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.15em", color: C.gold, marginBottom: 12 }}>Study Modules</div>
+        {MODULES.map((m, i) => (
+          <div key={m.id} onClick={() => openModule(i)} className="fade-in" style={{ background: C.panel, borderRadius: 13, padding: "15px 18px", border: `1px solid ${done[m.id] ? m.color : C.border}`, marginBottom: 9, cursor: "pointer", display: "flex", alignItems: "center", gap: 14 }}>
+            <div style={{ fontSize: 28, width: 38, textAlign: "center", flexShrink: 0 }}>{m.icon}</div>
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <div style={{ fontWeight: 700, fontSize: 15, marginBottom: 2 }}>{m.title}</div>
+              <div style={{ fontSize: 12, color: C.muted }}>{m.sub}</div>
+              <div style={{ fontSize: 11, color: m.color, marginTop: 4 }}>{m.cards.length} flashcards</div>
+            </div>
+            {done[m.id] && <span style={{ fontSize: 17 }}>✅</span>}
+            <div style={{ color: "#4A6A8A", fontSize: 22 }}>›</div>
+          </div>
+        ))}
+
+        {/* Quiz CTA */}
+        <div onClick={startQuiz} style={{ background: `linear-gradient(135deg, ${C.gold}, #9A7010)`, borderRadius: 13, padding: "18px 22px", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: 6 }}>
+          <div>
+            <div style={{ fontWeight: 900, fontSize: 17, color: "#0F1923" }}>🎯 Full Practice Quiz</div>
+            <div style={{ fontSize: 13, color: "#3D2800", marginTop: 3 }}>{QUIZ.length} questions · pass/fail at 70%</div>
+          </div>
+          <div style={{ fontSize: 26, color: "#0F1923" }}>›</div>
+        </div>
+      </div>
+    </div>
+  );
+
+  /* ═══ MODULE VIEW ════════════════════════════════════════════ */
+  if (screen === "module" && mod) return (
+    <div style={{ background: C.bg, minHeight: "100vh", color: C.text, paddingBottom: 56 }}>
+      <div style={navBar}>
+        <button onClick={goHome} style={backBtn}>‹</button>
+        <div style={{ flex: 1 }}>
+          <div style={{ fontWeight: 700, fontSize: 15 }}>{mod.icon} {mod.title}</div>
+          <div style={{ fontSize: 12, color: C.muted }}>{mod.sub}</div>
+        </div>
+      </div>
+      <div style={{ maxWidth: 700, margin: "22px auto 0", padding: "0 16px" }}>
+        <div style={{ background: C.panel, borderRadius: 13, padding: 20, border: `2px solid ${mod.color}`, marginBottom: 20 }}>
+          <div style={{ fontSize: 44, fontWeight: 900, color: mod.color, lineHeight: 1 }}>{mod.cards.length}</div>
+          <div style={{ fontSize: 14, color: C.muted, marginBottom: 18 }}>Flashcards in this module</div>
+          <button onClick={startCards} style={{ background: mod.color, border: "none", color: "#0F1923", fontWeight: 800, borderRadius: 10, padding: "14px 0", fontSize: 15, cursor: "pointer", width: "100%" }}>Study Flashcards →</button>
+        </div>
+        <div style={{ fontSize: 12, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.15em", color: mod.color, marginBottom: 12 }}>All Cards</div>
+        {mod.cards.map((c, i) => (
+          <div key={i} style={{ background: C.panel, borderRadius: 11, padding: "14px 16px", marginBottom: 10, border: `1px solid ${C.border}` }}>
+            <div style={{ fontSize: 11, color: "#4A6A8A", marginBottom: 4 }}>Q{i + 1}</div>
+            <div style={{ fontWeight: 600, fontSize: 14, marginBottom: 6 }}>{c.q}</div>
+            <div style={{ fontSize: 13, color: C.gold, fontWeight: 700 }}>A: {c.a}</div>
+            {c.d && <div style={{ fontSize: 12, color: C.muted, marginTop: 6, lineHeight: 1.6 }}>{c.d}</div>}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+
+  /* ═══ FLASHCARDS ═════════════════════════════════════════════ */
+  if (screen === "cards" && mod && card) return (
+    <div style={{ background: C.bg, minHeight: "100vh", color: C.text }}>
+      <div style={navBar}>
+        <button onClick={() => { setScreen("module"); setFlipped(false); }} style={backBtn}>‹</button>
+        <div style={{ flex: 1 }}>
+          <div style={{ fontSize: 14, fontWeight: 700 }}>{mod.icon} {mod.title}</div>
+          <div style={{ fontSize: 11, color: C.muted }}>{cardIdx + 1} of {mod.cards.length}</div>
+        </div>
+        {isMastered && <span style={{ fontSize: 13, color: C.gold }}>⭐ Mastered</span>}
+      </div>
+      {progressBar(cardProg, mod.color)}
+      <div style={{ padding: "26px 16px", maxWidth: 660, margin: "0 auto" }}>
+        {/* Card */}
+        <div className="flip-card" onClick={flipCard} style={{ background: flipped ? "#152A1E" : C.panel, border: `2px solid ${flipped ? "#2E7D32" : mod.color}`, borderRadius: 18, padding: "28px 22px", minHeight: 200, cursor: "pointer", display: "flex", flexDirection: "column", justifyContent: "center" }}>
+          <div style={{ fontSize: 10, letterSpacing: "0.22em", color: flipped ? "#4CAF50" : mod.color, fontWeight: 700, textTransform: "uppercase", marginBottom: 14 }}>
+            {flipped ? "✓ ANSWER" : "? QUESTION — Tap to flip"}
+          </div>
+          {!flipped
+            ? <div className="fade-in" style={{ fontSize: "clamp(15px,3.5vw,19px)", fontWeight: 600, lineHeight: 1.6 }}>{card.q}</div>
+            : <div className="fade-in">
+                <div style={{ fontSize: "clamp(16px,3.5vw,20px)", fontWeight: 800, color: C.gold, lineHeight: 1.45, marginBottom: 12 }}>{card.a}</div>
+                {card.d && <div style={{ fontSize: 13, color: C.muted, lineHeight: 1.65, borderTop: `1px solid ${C.border}`, paddingTop: 12 }}>{card.d}</div>}
+              </div>
+          }
+        </div>
+        {/* Buttons */}
+        <div style={{ display: "flex", gap: 10, marginTop: 18 }}>
+          {outlineBtn("← Back", goPrev, cardIdx === 0)}
+          {flipped && !isMastered && (
+            <button onClick={markMastered} style={{ flex: 1, background: "#152A1E", border: "1px solid #2E7D32", color: "#4CAF50", borderRadius: 10, padding: "14px 0", fontSize: 13, fontWeight: 700, cursor: "pointer" }}>⭐ Got It</button>
+          )}
+          {primaryBtn(mod.color, cardIdx === mod.cards.length - 1 ? "Finish ✓" : "Next →", goNext)}
+        </div>
+        <div style={{ textAlign: "center", marginTop: 10, fontSize: 12, color: "#4A6A8A" }}>Tap the card to reveal the answer</div>
+      </div>
+    </div>
+  );
+
+  /* ═══ QUIZ ═══════════════════════════════════════════════════ */
+  if (screen === "quiz") {
+    const q = QUIZ[quizIdx];
+    const runningScore = results.filter(r => r.ok).length;
+    return (
+      <div style={{ background: C.bg, minHeight: "100vh", color: C.text }}>
+        <div style={navBar}>
+          <button onClick={goHome} style={backBtn}>‹</button>
+          <div style={{ flex: 1 }}>
+            <div style={{ fontSize: 14, fontWeight: 700 }}>🎯 Practice Quiz</div>
+            <div style={{ fontSize: 11, color: C.muted }}>Question {quizIdx + 1} of {QUIZ.length}</div>
+          </div>
+          <div style={{ fontSize: 14, color: C.gold, fontWeight: 700 }}>{runningScore}/{quizIdx}</div>
+        </div>
+        {progressBar(quizProg, C.gold)}
+        <div style={{ maxWidth: 660, margin: "26px auto 0", padding: "0 16px" }}>
+          <div style={{ fontSize: 11, color: C.muted, marginBottom: 10, textTransform: "uppercase", letterSpacing: "0.1em" }}>Question {quizIdx + 1}</div>
+          <div className="fade-in" style={{ fontSize: "clamp(15px,3.5vw,19px)", fontWeight: 700, lineHeight: 1.6, marginBottom: 24 }}>{q.q}</div>
+          <div style={{ display: "flex", flexDirection: "column", gap: 11 }}>
+            {q.o.map((opt, i) => {
+              let bg = C.panel, border = C.border, col = C.text;
+              if (answered) {
+                if (i === q.a) { bg = "#152A1E"; border = "#2E7D32"; col = "#4CAF50"; }
+                else if (i === selAns && i !== q.a) { bg = "#2A1218"; border = "#7B2C3A"; col = "#CF6679"; }
+              } else if (selAns === i) { bg = "#1B3060"; border = "#4A6ACA"; }
+              return (
+                <button key={i} onClick={() => pickAns(i)} className="ans-btn" style={{ background: bg, border: `2px solid ${border}`, color: col, borderRadius: 11, padding: "14px 16px", textAlign: "left", fontSize: 14, fontWeight: 600, cursor: answered ? "default" : "pointer", lineHeight: 1.45 }}>
+                  <span style={{ opacity: 0.5, marginRight: 10 }}>{["A","B","C","D"][i]}.</span>
+                  {opt}
+                  {answered && i === q.a && " ✓"}
+                  {answered && i === selAns && i !== q.a && " ✗"}
+                </button>
+              );
+            })}
+          </div>
+          {answered && (
+            <button onClick={nextQ} style={{ width: "100%", marginTop: 18, background: C.gold, border: "none", color: "#0F1923", borderRadius: 11, padding: "15px 0", fontSize: 15, fontWeight: 900, cursor: "pointer" }}>
+              {quizIdx < QUIZ.length - 1 ? "Next Question →" : "See Results ✓"}
+            </button>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  /* ═══ RESULTS ════════════════════════════════════════════════ */
+  if (screen === "results") {
+    const wrong = results.filter(r => !r.ok);
+    return (
+      <div style={{ background: C.bg, minHeight: "100vh", color: C.text, paddingBottom: 64 }}>
+        <div style={navBar}>
+          <div style={{ fontWeight: 700, fontSize: 16 }}>Quiz Results</div>
+        </div>
+        <div style={{ maxWidth: 660, margin: "32px auto 0", padding: "0 16px", textAlign: "center" }}>
+          <div style={{ fontSize: 86, fontWeight: 900, color: quizPassed ? "#4CAF50" : "#CF6679", lineHeight: 1 }}>{quizPct}%</div>
+          <div style={{ fontSize: 22, fontWeight: 900, marginTop: 8 }}>{quizPassed ? "🎉 Passed!" : "📚 Keep Studying"}</div>
+          <div style={{ color: C.muted, fontSize: 14, marginTop: 6, marginBottom: 24 }}>
+            {quizScore} of {QUIZ.length} correct · Need {Math.ceil(QUIZ.length * 0.7)} correct to pass (70%)
+          </div>
+          {!quizPassed && (
+            <div style={{ background: C.panel, borderRadius: 13, border: `1px solid ${C.border}`, padding: "14px 18px", marginBottom: 22, fontSize: 14, color: C.muted, textAlign: "left" }}>
+              💡 <strong style={{ color: C.text }}>Top areas to review:</strong> Louisiana-specific rules (45-day lien deadline, Act 422, FEMA flood zones), OSHA fall protection height (6 ft), exam format (70% to pass, 30-day retake wait), and open-book B&L format.
+            </div>
+          )}
+          {/* Wrong answers */}
+          {wrong.length > 0 && (
+            <div style={{ textAlign: "left", marginBottom: 24 }}>
+              <div style={{ fontSize: 12, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.15em", color: C.gold, marginBottom: 12 }}>Review Wrong Answers ({wrong.length})</div>
+              {wrong.map((r, i) => {
+                const orig = QUIZ.find(q => q.q === r.q);
+                return (
+                  <div key={i} style={{ background: C.panel, border: "1px solid #3A1B1B", borderRadius: 11, padding: 14, marginBottom: 10 }}>
+                    <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 7 }}>{r.q}</div>
+                    <div style={{ fontSize: 13, color: "#CF6679" }}>✗ Your answer: {orig?.o[r.sel] ?? "—"}</div>
+                    <div style={{ fontSize: 13, color: "#4CAF50", marginTop: 3 }}>✓ Correct: {orig?.o[r.ans]}</div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+          {wrong.length === 0 && <div style={{ color: "#4CAF50", fontSize: 16, fontWeight: 800, marginBottom: 24 }}>🏆 Perfect score — zero wrong answers!</div>}
+          <div style={{ display: "flex", gap: 12 }}>
+            {primaryBtn(C.gold, "Retake Quiz", startQuiz)}
+            {outlineBtn("Back to Study", goHome)}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return null;
+}
+
+ReactDOM.render(<App />, document.getElementById("root"));
+</script>
+</body>
+</html>
