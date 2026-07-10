@@ -1,578 +1,474 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Louisiana Contractor License Study Course | LSLBC 2026</title>
-  <meta name="description" content="Free flashcards and practice quiz for the Louisiana State Licensing Board for Contractors (LSLBC) exam. Covers Business & Law, Building Construction, OSHA, Codes, and Louisiana-specific topics." />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: #0F1923;
-      color: #E8EDF2;
-      min-height: 100vh;
-      -webkit-font-smoothing: antialiased;
-    }
-    button { font-family: inherit; cursor: pointer; }
-    ::-webkit-scrollbar { width: 5px; }
-    ::-webkit-scrollbar-track { background: #0F1923; }
-    ::-webkit-scrollbar-thumb { background: #2A4060; border-radius: 3px; }
-    ::-webkit-scrollbar-thumb:hover { background: #3A5080; }
-    .flip-card {
-      transition: background 0.25s, border-color 0.25s, transform 0.15s;
-    }
-    .flip-card:active { transform: scale(0.985); }
-    .ans-btn { transition: background 0.18s, border-color 0.18s, color 0.18s; }
-    .ans-btn:hover:not(:disabled) { filter: brightness(1.1); }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-    .fade-in { animation: fadeIn 0.2s ease; }
-    @media (max-width: 480px) {
-      .quiz-grid { grid-template-columns: 1fr !important; }
-    }
-  </style>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Louisiana Steel Erection & Installation — License Exam Study</title>
+<meta name="description" content="Flashcards and practice quiz for the Louisiana LSLBC Steel Erection and Installation trade exam. Based on 29 CFR 1926 Subpart R, IBC 2021, AISC Manual, Tech Digest No. 9, AISC COSP, Modern Welding."/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:#0D1B2A;color:#E8EDF2;min-height:100vh;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:#0D1B2A}
+::-webkit-scrollbar-thumb{background:#1E3A5F;border-radius:3px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.fu{animation:fadeUp 0.22s ease}
+.card-flip{transition:background 0.22s,border-color 0.22s}
+.card-flip:active{transform:scale(0.985)}
+.ans-btn{transition:background 0.15s,border-color 0.15s,color 0.15s}
+</style>
 </head>
 <body>
 <div id="root"></div>
-
 <script type="text/babel">
-const { useState, useCallback } = React;
+const {useState} = React;
 
-/* ─── DATA ─────────────────────────────────────────────────── */
+/* =====================================================
+   DATA — drawn from your 6 exam reference books
+   ===================================================== */
 const MODULES = [
-  {
-    id: "biz", title: "Business & Law", sub: "Licensing · Lien Law · Contracts · Tax",
-    icon: "⚖️", color: "#4A90D9",
-    cards: [
-      { q: "What project value triggers a commercial contractor license in Louisiana?", a: "$50,000 or more", d: "The LSLBC requires licensing for all commercial construction projects valued at $50,000 or more." },
-      { q: "What project value requires a residential contractor license in Louisiana?", a: "$75,000 or more (new construction)", d: "New 1-to-4 family dwelling construction valued at $75,000+ requires a residential contractor license." },
-      { q: "What is the Home Improvement Contractor (HIC) registration range?", a: "$7,500 to $74,999 for residential remodeling", d: "HIC registration covers residential remodeling between $7,500–$74,999. No trade exam required — only the online B&L course." },
-      { q: "What is the minimum passing score on all Louisiana contractor exams?", a: "70%", d: "All LSLBC exams require a minimum 70% to pass. You see your score immediately at the PSI testing center." },
-      { q: "Who administers Louisiana contractor trade exams as of August 5, 2025?", a: "PSI Services LLC", d: "PSI took over exam administration on August 5, 2025. Locations: Baton Rouge, Bossier City, Harahan, Lake Charles, Shreveport, and remote proctoring." },
-      { q: "How many questions are on the Building Construction trade exam?", a: "80 questions, multiple choice, 3-hour time limit", d: "Topics: Sitework, Concrete, Masonry, Metals, Carpentry, Thermal & Moisture, Doors & Windows, Finishes, Safety, Plan Reading & Estimating." },
-      { q: "What is the format of the Louisiana Business & Law exam?", a: "50 questions, 2.5 hours, open book", d: "Topics: licensing statutes, lien law, tax withholding, contract clauses, and OSHA. You may bring tabbed reference books — permanent tabs only, no Post-it notes." },
-      { q: "What is the current exam fee in Louisiana?", a: "$175 per exam (as of August 5, 2025)", d: "Fees increased to $175 when PSI took over exam administration. $120 was the prior fee." },
-      { q: "How long must you wait to retake a failed Louisiana contractor exam?", a: "30 days", d: "Applicants must wait a full 30 days before scheduling a retake with PSI." },
-      { q: "What minimum net worth is required for a Louisiana commercial or residential contractor license?", a: "$10,000 minimum net worth", d: "A financial statement must show at least $10,000 net worth, current within 12 months of the application date." },
-      { q: "What insurance is required for a Louisiana residential contractor license?", a: "General liability ($100,000 min) + workers' compensation for employees", d: "Proof of both types of insurance must be submitted with the application to the LSLBC." },
-      { q: "What states have reciprocity agreements with Louisiana for contractor licensing?", a: "Alabama, Arkansas, Georgia, Mississippi, North Carolina, South Carolina, Tennessee", d: "Reciprocity applicants must still pass the Louisiana Business & Law exam and meet all financial requirements." },
-      { q: "What is the lien filing deadline under Louisiana's Private Works Act?", a: "45 days", d: "Subcontractors and suppliers must file a Notice of Claim of Lien within 45 days of last furnishing work or materials. This is one of the most-tested B&L facts." },
-      { q: "What is retainage in a construction contract?", a: "A percentage (typically 10%) withheld from contractor payments until project completion", d: "Retainage protects the owner. Louisiana's Private Works Act governs retainage caps and release procedures." },
-      { q: "What is the penalty for unlicensed contractor work in Louisiana?", a: "Fine up to 10% of the contract value, plus possible additional court fines for damages", d: "LSLBC enforces vigorously and posts all enforcement actions publicly on lslbc.louisiana.gov." },
-      { q: "Is the NASCLA exam accepted in Louisiana?", a: "Yes — for the trade portion only. The Louisiana B&L exam is always still required.", d: "Louisiana accepts the NASCLA Accredited Commercial Building Contractor Exam for the trade portion. The state-specific B&L module is mandatory for all applicants." },
-      { q: "What is a Notice of Contract under Louisiana's Private Works Act?", a: "A document filed in public records that limits lien claims to the contract price and protects the owner", d: "Filing a Notice of Contract before work begins is a key protective step for property owners in Louisiana." },
-      { q: "What is a 'qualifying party' in Louisiana contractor licensing?", a: "The individual who passes the required exams and legally qualifies the company for its license", d: "Every licensed contracting company must have a designated qualifying party on record with LSLBC." },
-      { q: "What is substantial completion in a construction contract?", a: "When work is complete enough for the owner's intended purpose — triggers warranty periods and final retainage release", d: "Punch list items may remain after substantial completion, but the owner can use the facility." },
-      { q: "What background check does Louisiana require for contractor license applicants?", a: "A Background Financial Investigation — LSLBC charges a $60 fee", d: "This is a financial investigation conducted by LSLBC itself, not a traditional criminal background check." },
-    ]
-  },
-  {
-    id: "osha", title: "OSHA & Job Safety", sub: "Fall Protection · Scaffolding · Hazard Communication",
-    icon: "🦺", color: "#E8A020",
-    cards: [
-      { q: "What is OSHA Subpart L?", a: "Scaffolding standards for construction", d: "29 CFR 1926 Subpart L covers scaffold design, erection, use, load capacity, and inspection requirements." },
-      { q: "What is OSHA Subpart M?", a: "Fall protection standards for construction", d: "Covers guardrail systems, safety nets, and personal fall arrest systems (PFAS)." },
-      { q: "At what height must fall protection be provided in general construction?", a: "6 feet or more above a lower level", d: "OSHA 29 CFR 1926.502. This is one of the most frequently tested OSHA numbers on the Louisiana exam." },
-      { q: "What load capacity must scaffolds support?", a: "At least 4 times the maximum intended load", d: "Scaffolds must be designed by a qualified person and capable of supporting their own weight plus 4× the intended load." },
-      { q: "What is a Safety Data Sheet (SDS)?", a: "A document providing hazard, handling, storage, and emergency response information for chemicals", d: "Formerly called MSDS. Required under OSHA's Hazard Communication Standard (HazCom / Right-to-Know Law)." },
-      { q: "What is the proper setup angle for an extension ladder?", a: "4:1 ratio — 1 foot out for every 4 feet of height (75-degree angle)", d: "The 'belt buckle rule': when standing upright with arms extended, your hands should reach the ladder rung at shoulder height." },
-      { q: "How far must a portable ladder extend above a landing surface?", a: "At least 3 feet above the landing", d: "This minimum extension provides a handhold when stepping on or off. Required by OSHA 1926.1053." },
-      { q: "What is a 'competent person' under OSHA?", a: "Someone capable of identifying hazardous conditions with the knowledge and authority to take corrective measures", d: "Competent person designation is required for excavation, scaffolding, fall protection plans, and other OSHA programs." },
-      { q: "How often must portable fire extinguishers be inspected?", a: "Monthly visual check + annual maintenance inspection", d: "Tags showing inspection dates must be attached. Extinguishers must be accessible, fully charged, and properly mounted." },
-      { q: "What is the minimum illumination for general construction work areas?", a: "5 foot-candles", d: "Per OSHA Table D-3 (29 CFR 1926.56). First-aid stations and offices require 30 foot-candles." },
-      { q: "What is lockout/tagout (LOTO)?", a: "A procedure to isolate equipment from all hazardous energy sources before maintenance or servicing", d: "Prevents unexpected energization. All energy sources — electrical, hydraulic, pneumatic, stored gravity — must be isolated and locked." },
-      { q: "Within how many hours must a work-related fatality be reported to OSHA?", a: "8 hours", d: "In-patient hospitalizations must be reported within 24 hours. Reports go to the OSHA area office or 1-800-321-OSHA." },
-      { q: "What is the OSHA 300 log?", a: "The log of work-related injuries and illnesses — required for employers with 11 or more employees", d: "The 300A summary must be certified and posted from February 1 through April 30 each year, even with no incidents." },
-      { q: "What PPE is required when working with wet concrete?", a: "Chemical-resistant gloves, eye protection, and waterproof boots — concrete is highly caustic", d: "Portland cement is alkaline (pH ~12–13). Extended skin contact without protection can cause severe third-degree chemical burns." },
-      { q: "What hard hat class protects against electrical hazards?", a: "Class E (Electrical) — rated up to 20,000 volts", d: "Class G = General use (2,200V). Class C = Conductive (no electrical protection). Always use Class E near energized equipment." },
-      { q: "What is a Job Hazard Analysis (JHA)?", a: "A systematic process to identify, analyze, and control hazards associated with specific job tasks before work begins", d: "Also called a Job Safety Analysis (JSA). Required documentation for high-hazard tasks on Louisiana commercial job sites." },
-    ]
-  },
-  {
-    id: "concrete", title: "Concrete & Foundations", sub: "Footings · Slabs · Mix Design · Reinforcement",
-    icon: "🏗️", color: "#7C6A8A",
-    cards: [
-      { q: "How does the water-cement (w/c) ratio affect concrete strength?", a: "Lower ratio = stronger, more durable concrete. Higher ratio = weaker concrete with more cracking.", d: "Typical structural concrete w/c is 0.40–0.50. Excess water dramatically reduces compressive strength." },
-      { q: "What is a slump test and what does it measure?", a: "It measures fresh concrete consistency — how many inches a cone of concrete settles after the mold is removed", d: "Typical slump for structural work is 3–5 inches. Higher slump = more fluid mix (which may indicate too much water)." },
-      { q: "What is air entrainment in concrete?", a: "Microscopic air bubbles intentionally added to improve freeze-thaw resistance and workability", d: "Improves workability in Louisiana's summer heat. Required in cold climates for freeze protection." },
-      { q: "What causes efflorescence on concrete or masonry surfaces?", a: "Water-soluble salts migrating to the surface and crystallizing as the water evaporates", d: "Appears as white staining. Mainly aesthetic but can signal underlying moisture infiltration problems." },
-      { q: "What is the minimum rebar cover for concrete exposed to weather?", a: "1.5 inches for #5 bar and smaller; 2 inches for bars larger than #5", d: "Cover protects reinforcement from corrosion. In Louisiana's coastal salt air, consider increasing cover or using epoxy-coated rebar." },
-      { q: "What is the standard 28-day compressive strength (f'c) for residential vs. commercial concrete?", a: "Residential: 2,500–3,000 psi. Commercial: 4,000 psi or higher.", d: "Concrete strength is always specified and measured at 28 days after the pour." },
-      { q: "What is a spread footing?", a: "A wide, flat foundation element that distributes a column or wall load over a larger soil bearing area", d: "The most common footing type. Width is determined by the allowable soil bearing capacity at the site." },
-      { q: "What is the purpose of a vapor barrier under a concrete slab?", a: "To prevent soil moisture from migrating upward through the concrete slab", d: "Typically a 6-mil or 10-mil polyethylene sheet placed directly under the slab before the concrete pour." },
-      { q: "What is concrete hydration?", a: "The chemical reaction between cement and water that hardens concrete — not a drying process", d: "Concrete must stay moist during curing to continue the hydration reaction and reach its design strength." },
-      { q: "What is consolidation of concrete and why does it matter?", a: "Using a vibrator to eliminate air voids and ensure concrete fully encapsulates all rebar", d: "Poor consolidation creates honeycombs (voids) that seriously weaken the structure. Over-vibration causes segregation." },
-      { q: "What is hydrostatic uplift pressure and why is it critical in Louisiana?", a: "The upward pressure of groundwater on slabs and foundations — critical due to Louisiana's high water table", d: "Louisiana's low elevation and high water table require slab tie-downs, drainage systems, or deep pile foundations to counteract uplift." },
-      { q: "What is a cold joint in concrete?", a: "A plane of weakness where fresh concrete is placed against concrete that has already hardened and set", d: "Cold joints reduce structural integrity and waterproofness. Avoid by placing concrete continuously or using proper bonding agents." },
-    ]
-  },
-  {
-    id: "framing", title: "Carpentry & Framing", sub: "Wood Framing · Headers · Sheathing · Connectors",
-    icon: "🪵", color: "#8B5E3C",
-    cards: [
-      { q: "What is a jack stud (trimmer stud)?", a: "A short stud that directly supports the header above a door or window opening", d: "Jack studs run from the bottom plate to the underside of the header, transferring header loads down to the foundation." },
-      { q: "What is a king stud?", a: "A full-height stud running from the bottom plate to the top plate directly alongside the jack stud", d: "King studs provide lateral support to the opening and are face-nailed to the jack studs." },
-      { q: "What is a cripple stud?", a: "A short stud above a header or below a rough sill in a door or window opening", d: "Above the header: carries load from top plate to header. Below the sill: carries load from rough sill to bottom plate." },
-      { q: "What is standard wall stud spacing?", a: "16 inches on center (24\" OC for advanced framing techniques)", d: "16\" OC is standard for load-bearing walls. Panel sheathing joints must align with stud centers." },
-      { q: "What is a double top plate used for in wood framing?", a: "To distribute loads and tie wall sections together at corners, splices, and intersections", d: "The upper plate laps over the lower at corners and wall intersections, providing a continuous structural element." },
-      { q: "What is OSB (Oriented Strand Board)?", a: "Engineered wood panels made from compressed wood strands — the most common wall and roof sheathing material", d: "OSB provides structural diaphragm action when nailed to framing per the code-required nailing schedule." },
-      { q: "What is hurricane strapping and why is it critical in Louisiana?", a: "Metal connectors that tie roof members to walls and walls to foundations to resist wind uplift forces", d: "Essential in Louisiana's extreme wind zones. Simpson H2.5 rafter ties, H10A, and hold-downs at shear walls are common." },
-      { q: "What is a rim joist (band joist)?", a: "The perimeter joist that closes off the floor framing system and ties all floor joists together", d: "Rim joists run perpendicular to floor joists and are critical for lateral load transfer in platform framing." },
-      { q: "What is fire blocking in wood-frame construction?", a: "Horizontal framing members installed in stud bays to stop fire from traveling through concealed spaces", d: "Required at ceiling/floor levels and at 10-foot vertical intervals in stud bays per IRC Section R302.11." },
-      { q: "What is the difference between a ridge board and a ridge beam?", a: "Ridge board = non-structural piece aligning opposing rafters. Ridge beam = structural element supporting roof load without collar ties.", d: "When rafters are not tied at the wall plate (cathedral ceiling), a structural ridge beam is required to resist outward thrust on walls." },
-      { q: "What is the minimum bearing length for a wood joist on a wall or beam?", a: "1.5 inches minimum per IRC", d: "Insufficient bearing causes crushing or splitting at the connection point, leading to structural failure." },
-      { q: "What is blocking in wood framing?", a: "Short lumber pieces installed between joists or studs to prevent rotation, transfer loads, and provide nailing", d: "Required at bearing points, at intervals per code, and in shear walls to transfer diaphragm forces to the structure below." },
-    ]
-  },
-  {
-    id: "thermal", title: "Thermal & Moisture", sub: "Insulation · Waterproofing · Roofing · Flashing",
-    icon: "🌧️", color: "#2E7D32",
-    cards: [
-      { q: "What is R-value?", a: "A measure of a material's resistance to heat flow — higher R-value = better insulation performance", d: "Louisiana is IECC Climate Zone 2. Minimum requirements: walls R-13, attic R-38 to R-49." },
-      { q: "Where should a vapor retarder be placed in Louisiana's hot-humid climate?", a: "On the exterior/warm side of insulation — in Louisiana, the outside is the warm side in summer", d: "Louisiana is a mixed-humid climate (Zone 2). Proper placement prevents condensation within the wall assembly." },
-      { q: "What is flashing and where is it used?", a: "Thin material (metal, rubber, or composite) directing water away from building penetrations and transitions", d: "Used at roof valleys, chimneys, window and door heads, and roof-to-wall intersections. Improper flashing is a top cause of water damage." },
-      { q: "What is a weep screed?", a: "A metal trim accessory at the base of stucco or cementitious siding that allows trapped moisture to drain out", d: "Critical for moisture management in Louisiana's high-humidity climate, where hydrostatic pressure can drive water into wall cavities." },
-      { q: "What is ice and water shield?", a: "A self-adhering waterproof membrane installed under roofing at eaves, valleys, and around chimneys", d: "Required in many Louisiana jurisdictions at roof eaves and valleys due to hurricane wind-driven rain exposure." },
-      { q: "What is the minimum roof slope for standard asphalt shingles?", a: "4:12 for standard installation; 2:12 minimum with a doubled underlayment application", d: "Below 2:12, shingles are not appropriate — use TPO, EPDM, or built-up roofing for low-slope applications." },
-      { q: "What is EPDM roofing?", a: "Ethylene Propylene Diene Monomer — a synthetic rubber membrane used on flat and low-slope roofs", d: "Common on commercial buildings in Louisiana. Must be fully adhered with lapped, sealed seams. Lifespan 20+ years when properly installed." },
-      { q: "What is a cricket (saddle) on a roof?", a: "A small peaked structure built behind a wide chimney or HVAC curb to divert water around the obstruction", d: "Required by code when a chimney or similar obstruction exceeds 30 inches wide perpendicular to the ridge." },
-      { q: "What is the purpose of a drip edge on a roof?", a: "A metal strip along roof edges that channels water into gutters and away from the fascia to prevent rot", d: "Installed along eaves before underlayment; along rakes over underlayment. Required by IRC Section R905.2.8.5." },
-      { q: "What is the minimum attic ventilation ratio per IRC?", a: "1 sq ft net free vent area per 150 sq ft of attic floor space (or 1:300 if a vapor retarder is installed)", d: "Louisiana's extreme summer heat makes proper attic ventilation essential. It can reduce cooling loads by 10–15% and prevent moisture damage." },
-      { q: "What is house wrap (building wrap / WRB)?", a: "A water-resistive barrier that blocks liquid water from entering walls while allowing water vapor to escape", d: "Tyvek and Typar are common examples. Required behind all exterior cladding per IRC R703.1." },
-    ]
-  },
-  {
-    id: "codes", title: "Plan Reading & Building Code", sub: "Drawings · IBC/IRC · Occupancy · ASCE 7 · Flood",
-    icon: "📐", color: "#546E7A",
-    cards: [
-      { q: "What does 'NTS' mean on a construction drawing?", a: "Not to Scale — do not use this drawing for measurements", d: "Always verify the stated drawing scale before measuring. NTS is common on detail drawings where exact proportions are not represented." },
-      { q: "What does 'TYP' mean on a construction drawing?", a: "Typical — this detail or dimension applies to all similar conditions unless noted otherwise", d: "If 'TYP' appears on one bolt connection, that same connection applies to all identical locations on the project." },
-      { q: "What is a reflected ceiling plan (RCP)?", a: "A drawing showing the ceiling layout as if mirrored from the floor upward — shows lighting, HVAC, sprinklers, and ceiling grid", d: "Used by electricians, HVAC contractors, and ceiling installers to coordinate all overhead work." },
-      { q: "What building code does Louisiana use?", a: "The Louisiana State Uniform Construction Code (LSUCC) — based on the IBC (commercial) and IRC (residential)", d: "Maintained by the Louisiana State Uniform Construction Code Council. Local jurisdictions may adopt stricter, but not less restrictive, standards." },
-      { q: "What are the main IBC occupancy classification groups?", a: "A=Assembly, B=Business, E=Educational, I=Institutional, R=Residential, S=Storage, U=Utility", d: "Occupancy classification drives exit requirements, fire-resistance ratings, sprinkler requirements, and allowable construction types." },
-      { q: "What is a Certificate of Occupancy (CO)?", a: "An official document from the local jurisdiction confirming the building is safe and legally approved for occupancy", d: "Cannot be issued until all inspections are passed and all code requirements are met. Occupying without a CO is a code violation." },
-      { q: "What is ASCE 7?", a: "The standard for Minimum Design Loads and Associated Criteria for Buildings — covers wind, seismic, snow, and other structural loads", d: "Louisiana uses ASCE 7 for all structural design. Coastal Louisiana has some of the highest design wind speeds in the continental US." },
-      { q: "What is ASCE 7 Exposure Category D?", a: "The highest wind exposure category — applies to flat coastal areas within 1,500 feet of open water", d: "Much of coastal Louisiana is Exposure D. Construction in these areas must meet significantly higher wind load design requirements." },
-      { q: "What is FEMA P-55 (Coastal Construction Manual)?", a: "FEMA's comprehensive guide for flood- and wind-resistant construction in coastal areas", d: "Covers foundation types, flood openings, breakaway walls, and elevated construction. A major study topic for Louisiana exams." },
-      { q: "What is Base Flood Elevation (BFE)?", a: "The flood elevation with a 1% annual chance of being reached or exceeded (also called the '100-year flood' level)", d: "Structures in Louisiana's Special Flood Hazard Areas must be built at or above BFE per NFIP and local ordinances." },
-      { q: "What is a Special Flood Hazard Area (SFHA)?", a: "High-risk FEMA flood zones (Zones AE, VE, etc.) with a 1% annual flood probability, shown on FIRM maps", d: "Building in SFHAs requires local permits, flood-resistant materials, and construction at minimum elevation above BFE." },
-      { q: "What does CSI MasterFormat Division 03 cover?", a: "Concrete", d: "Key MasterFormat divisions: 01=General Requirements, 03=Concrete, 04=Masonry, 05=Metals, 06=Wood/Plastics, 07=Thermal & Moisture, 09=Finishes." },
-    ]
-  },
-  {
-    id: "estimating", title: "Estimating & Project Mgmt", sub: "Bidding · Contracts · Scheduling · Change Orders",
-    icon: "📊", color: "#6A1B9A",
-    cards: [
-      { q: "What is the difference between a lump sum and a unit price contract?", a: "Lump sum = one fixed total price for all work. Unit price = price per measured unit; total adjusts based on final quantities.", d: "Unit price contracts are best when quantities are uncertain at bid time (earthwork, utility installation)." },
-      { q: "What is a change order?", a: "A written amendment to the original contract authorizing changes in scope, price, and/or schedule", d: "Always secure a signed change order in writing before starting changed work. Verbal agreements are not enforceable in Louisiana." },
-      { q: "What is a bid bond?", a: "A surety bond guaranteeing the bidder will execute the contract if awarded the project", d: "Typically 5–10% of the bid price. If the low bidder refuses to sign, the bond compensates the owner for the cost difference to the next bidder." },
-      { q: "What is a performance bond?", a: "A surety bond guaranteeing the contractor will complete the project in accordance with the contract terms", d: "Protects the owner if the contractor defaults or fails to perform. Required on most public projects over $100,000 (Miller Act)." },
-      { q: "What is a payment bond?", a: "A surety bond guaranteeing the contractor will pay all subcontractors, suppliers, and laborers on the project", d: "Protects lower-tier parties from non-payment. Required on federal projects over $100,000 under the federal Miller Act." },
-      { q: "What is the critical path in project scheduling?", a: "The longest sequence of dependent tasks that determines the minimum possible project duration", d: "Any delay on the critical path delays the entire project. Tasks not on the critical path have available float (slack)." },
-      { q: "What is float (slack) in project scheduling?", a: "The amount of time a non-critical activity can be delayed without delaying the overall project completion date", d: "Critical path activities always have zero float. Managing float effectively is essential to keeping a project on schedule." },
-      { q: "What is overhead in construction estimating?", a: "Indirect costs not tied to a specific work item — includes office rent, equipment, insurance, and project supervision", d: "Divided into general overhead (company-wide) and project overhead (job-specific costs like a site trailer or project manager)." },
-      { q: "What is the difference between markup and margin in construction pricing?", a: "Markup = profit as a percentage of cost. Margin = profit as a percentage of the selling price.", d: "A 25% markup on a $100 cost = $125 selling price. That same $25 profit is only a 20% margin. Confusing these is a costly bidding mistake." },
-      { q: "What is an AIA G702 / G703 Application for Payment?", a: "Standard contractor progress payment forms — G703 is the Schedule of Values showing % complete by line item", d: "The Schedule of Values tracks percent complete per line item each billing period and is used to calculate payment due." },
-      { q: "What are liquidated damages in a construction contract?", a: "A pre-agreed dollar amount per day the contractor owes the owner for each day past the contracted completion date", d: "Liquidated damages must be a reasonable pre-estimate of actual damages — courts will reject them if they function as a penalty." },
-      { q: "What is a preliminary notice (pre-lien notice)?", a: "Notice from subcontractors or suppliers to preserve their legal right to file a lien — required before lien rights can be exercised", d: "Under Louisiana's Private Works Act, notices must be filed within specific deadlines or lien rights are permanently lost." },
-    ]
-  },
-  {
-    id: "la", title: "Louisiana-Specific Topics", sub: "Wind · Flood · Coastal · Mold · Act 422 · Roofing Law",
-    icon: "🌊", color: "#00838F",
-    cards: [
-      { q: "What did Act 422 (effective August 1, 2025) change for roofing contractors?", a: "Now requires ALL roofing contractors to be separately licensed by LSLBC regardless of project size or value", d: "Prior threshold exemptions were eliminated entirely. Any roofing work in Louisiana — regardless of dollar amount — now requires a LSLBC license." },
-      { q: "What are Louisiana's design wind speeds for coastal areas under ASCE 7?", a: "Up to 150 mph design wind speed in the most exposed coastal parishes", d: "Louisiana's coastline is among the highest wind speed zones in the continental US. Always consult ASCE 7 wind maps for the specific parish and distance from water." },
-      { q: "What is FEMA Zone VE and what does it require for construction?", a: "The highest-risk coastal flood zone with wave action — requires open pile or pier foundations to allow wave passthrough", d: "Buildings must be elevated above BFE on open foundations. Enclosed space below BFE requires breakaway walls. Solid foundations are prohibited." },
-      { q: "What is a breakaway wall in coastal flood construction?", a: "A foundation wall in Zone VE that is engineered to fail under flood and wave pressure without damaging the elevated structure above", d: "Required in Zone VE for any enclosures below BFE. Must fail at less than 20 psf lateral force so waves pass through without compromising the structure." },
-      { q: "What mold remediation training is required for the Louisiana Mold Remediator license?", a: "24 hours of mold remediation training + 4 hours of unfair trade practices and consumer protection training", d: "Mold remediation is the only Louisiana contractor classification that requires documented training hours as part of the license application." },
-      { q: "How does Louisiana's high water table affect foundation design?", a: "Creates hydrostatic uplift pressure on slabs and foundations — requiring pile foundations, slab tie-downs, or active drainage systems", d: "Many Louisiana properties use elevated wood-frame or pier-and-beam foundations to avoid groundwater uplift problems common with slab-on-grade construction." },
-      { q: "What corrosion protection is required in coastal Louisiana construction?", a: "Stainless steel, hot-dip galvanized, or epoxy-coated fasteners; pressure-treated lumber; corrosion-resistant connectors", d: "Salt air within 3,000 feet of salt water requires corrosion-resistant fasteners per ICC standards. This topic appears regularly on the Louisiana trade exam." },
-      { q: "What is freeboard and what does Louisiana recommend?", a: "Extra elevation above Base Flood Elevation (BFE) — Louisiana communities typically require 1 to 2 feet of freeboard", d: "FEMA and the NFIP encourage freeboard. Communities with freeboard requirements earn flood insurance premium discounts through the Community Rating System (CRS)." },
-      { q: "What payroll withholding obligations do Louisiana contractors have?", a: "Contractors must withhold and report taxes with the Louisiana Workforce Commission for employees and unregistered subcontractors", d: "Tested on the B&L exam — prime contractors have tax withholding obligations for any workers who are not independently registered with the state of Louisiana." },
-      { q: "What is the Louisiana State Uniform Construction Code (LSUCC)?", a: "Louisiana's statewide building code based on the IBC and IRC, administered by the Louisiana State Uniform Construction Code Council", d: "Municipalities may adopt stricter codes, but no jurisdiction may adopt standards less restrictive than the LSUCC." },
-    ]
-  },
+  /* ── 1 ─────────────────────────────────────────── */
+  {id:"sub-r-1",title:"Subpart R — Scope & Definitions",sub:"29 CFR 1926.750–751 · Key Terms",icon:"📖",color:"#3A7BD5",src:"29 CFR 1926 Subpart R",
+  cards:[
+    {q:"What does OSHA 29 CFR 1926 Subpart R cover?",a:"Safety requirements for steel erection activities in construction, alteration, and repair of buildings, bridges, and other structures.",d:"Subpart R does NOT cover electrical transmission towers, communication/broadcast towers, or tanks. [§1926.750(a)]"},
+    {q:"Define 'Controlling Contractor' under Subpart R.",a:"A prime contractor, general contractor, construction manager, or any legal entity with overall responsibility for the construction project — its planning, quality, and completion.",d:"The controlling contractor has key duties under §§1926.752(a)(c), 1926.755(b)(2), 1926.759(b), and 1926.760(e). [§1926.751]"},
+    {q:"Define 'Connector' under Subpart R.",a:"An employee who, working with hoisting equipment, is placing and connecting structural members and/or components.",d:"Connectors have special fall protection rules under §1926.760(b) — different from general construction workers. [§1926.751]"},
+    {q:"What is a 'Critical Lift' under Subpart R?",a:"A lift that (1) exceeds 75% of the rated crane/derrick capacity, OR (2) requires the use of more than one crane or derrick.",d:"Critical lifts require additional pre-planning under Subpart CC hoisting rules. [§1926.751]"},
+    {q:"What is a 'Controlled Decking Zone' (CDZ)?",a:"An area where initial metal decking installation may occur without guardrails, PFAS, fall restraint, or safety nets — where access is controlled. Only applies from 15 to 30 feet above a lower level.",d:"CDZ max size: 90 ft wide × 90 ft deep from any leading edge. [§§1926.751, 1926.760(c)]"},
+    {q:"What is a 'Decking Hole' vs. an 'Opening' under Subpart R?",a:"Decking hole: gap more than 2 inches but less than 12 inches in its greatest dimension. Opening: gap 12 inches or more in its least dimension.",d:"Different protection requirements apply to each. Skylights not meeting strength requirements are treated as openings. [§1926.751]"},
+    {q:"What is the maximum length of a 'Steel Joist' under Subpart R?",a:"144 feet (43.9 m) or less. Members over 144 ft are governed by structural steel rules in §1926.756.",d:"Steel joists are open-web, secondary load-carrying members designed by the manufacturer. [§1926.751]"},
+    {q:"Define 'Erection Bridging' under Subpart R.",a:"The bolted diagonal bridging required to be installed and anchored BEFORE releasing the hoisting cables from steel joists.",d:"This is a critical safety step. Cables cannot be released until erection bridging is installed and anchored. [§1926.751]"},
+    {q:"What is 'Double Connection' under Subpart R?",a:"An attachment method where two structural members on opposite sides of a column or beam web share common connection bolts.",d:"During a double connection, at least one bolt must remain on the first member at all times — the column must never be unsupported. [§1926.751]"},
+    {q:"What is a 'Competent Person' vs. a 'Qualified Person' under Subpart R?",a:"Competent person: identifies hazards and has authority to correct them. Qualified person: has recognized degree, certification, or extensive knowledge/experience to solve technical problems.",d:"Both roles appear throughout Subpart R. A competent person inspects cranes; a qualified person designs alternate erection plans. [§1926.751]"},
+    {q:"What is 'Multiple Lift Rigging'?",a:"A rigging assembly that allows up to 5 independent structural members to be attached to the hoist line of a crane and lifted simultaneously.",d:"Members must be beams/similar shapes, rigged at least 7 feet apart, from top down, and set from bottom up. [§1926.751, §1926.753(e)]"},
+    {q:"What are 'Perimeter Safety Cables'?",a:"Cables installed at the final interior and exterior perimeters of floors on multi-story structures as soon as metal decking is installed.",d:"Perimeter columns must extend 48 inches above the finished floor to allow cable installation. [§§1926.751, 1926.756(e), 1926.760(a)(2)]"},
+  ]},
+  /* ── 2 ─────────────────────────────────────────── */
+  {id:"sub-r-2",title:"Subpart R — Pre-Erection & Hoisting",sub:"29 CFR 1926.752–753 · Start-Up & Crane Rules",icon:"🏗️",color:"#E87820",src:"29 CFR 1926 Subpart R",
+  cards:[
+    {q:"What written notification must the controlling contractor provide BEFORE steel erection begins? [§1926.752(a)]",a:"(1) Concrete has reached 75% of design compressive strength (or sufficient strength for erection loads), AND (2) any anchor bolt repairs/modifications were done per §1926.755(b).",d:"The steel erector shall NOT erect steel until this written notification is received. This is one of the most-tested Subpart R requirements."},
+    {q:"What strength must concrete reach before steel erection can begin? [§1926.752(a)(1)]",a:"75% of the intended minimum compressive design strength, based on an ASTM field-cured sample test method — OR sufficient strength to support erection loads.",d:"This is verified by field-cured concrete test cylinders per ASTM standard methods."},
+    {q:"Who is responsible for providing the written concrete strength notification before erection? [§1926.752(a)]",a:"The controlling contractor — not the steel erector, not the concrete contractor.",d:"The controlling contractor bears responsibility for all site-layout and pre-erection notifications under §1926.752."},
+    {q:"How often must cranes used in steel erection be visually inspected, and by whom? [§1926.753(c)(1)]",a:"Before each shift by a competent person. The inspection includes observation for deficiencies during operation.",d:"Items inspected include: control mechanisms, safety devices, hooks/latches, wire rope, hydraulic fluid, tires, outrigger ground conditions, and level position."},
+    {q:"Who must inspect rigging prior to each shift in steel erection? [§1926.753(c)(2)]",a:"A qualified rigger — a rigger who is also a qualified person — in accordance with §1926.251.",d:"A competent person inspects the crane; a qualified rigger inspects the rigging. Both must occur each shift."},
+    {q:"Under what conditions may the headache ball, hook, or load be used to transport personnel? [§1926.753(c)(3–4)]",a:"Only when a personnel platform meeting all requirements of §1926.1431 is used. The headache ball alone may NOT transport personnel.",d:"Cranes may hoist employees on a personnel platform during steel erection provided §1926.1431 requirements (except (a)) are fully met."},
+    {q:"What are the requirements for a multiple lift? [§1926.753(e)]",a:"Max 5 members per lift; only beams and similar structural members; multiple lift rigging assembly used; all employees trained; rigged at least 7 feet apart; set from bottom up; controlled load lowering used over connectors.",d:"Safety factor for all rigging components must be 5:1, certified by manufacturer or qualified rigger. [§1926.753(e)(2)]"},
+    {q:"When may safety latches on hooks be deactivated during steel erection? [§1926.753(c)(5)]",a:"Only when (1) a qualified rigger determines that hoisting/placing purlins or single joists is safer without them, OR (2) equivalent protection is provided in a site-specific erection plan.",d:"This is a narrow exception — latches are required in virtually all other situations."},
+    {q:"What is the rule about employees working under suspended loads? [§1926.753(d)]",a:"Routes for suspended loads must be pre-planned so no employee works directly below a suspended load — EXCEPT employees doing initial connection of steel, or employees hooking/unhooking the load.",d:"All loads must be rigged by a qualified rigger, with self-closing latches, to prevent unintentional displacement. [§1926.753(d)]"},
+    {q:"In a multi-story structure, what is the maximum number of floors with unfinished bolting/welding above the uppermost secured floor? [§1926.754(b)(2)]",a:"No more than 4 floors or 48 feet, whichever is LESS — unless structural integrity is maintained by design.",d:"This is a critical multi-story safety rule. Permanent floors must be installed as erection progresses. [§1926.754(b)]"},
+    {q:"In a multi-story structure, how close below erection work must a planked/decked floor or safety nets be maintained? [§1926.754(b)(3)]",a:"Within 2 stories or 30 feet, whichever is LESS, directly below any erection work being performed.",d:"This protects workers below from falling objects and provides a safety net for falls during erection. [§1926.754(b)(3)]"},
+    {q:"What is the rule for floor and roof hole covers in steel erection? [§1926.754(e)(3)]",a:"Covers must support twice the weight of employees, equipment, and materials that may be imposed. Must be secured, and painted with high-visibility paint or marked 'HOLE' or 'COVER'.",d:"Smoke dome and skylight fixtures are NOT considered covers unless they meet the strength requirement. [§1926.754(e)(3)]"},
+  ]},
+  /* ── 3 ─────────────────────────────────────────── */
+  {id:"sub-r-3",title:"Subpart R — Columns, Beams & Joists",sub:"29 CFR 1926.755–758 · Anchorage, Assembly, Decking",icon:"🔩",color:"#C9A227",src:"29 CFR 1926 Subpart R",
+  cards:[
+    {q:"How many anchor rods (anchor bolts) are required per column? [§1926.755(a)(1)]",a:"A minimum of 4 anchor rods per column.",d:"This applies to all columns during steel erection. Systems-engineered metal buildings also require 4 anchor rods per column per §1926.758(b)."},
+    {q:"What eccentric load must each column anchor rod assembly be designed to resist? [§1926.755(a)(2)]",a:"A minimum eccentric gravity load of 300 pounds located 18 inches from the extreme outer face of the column in each direction at the top of the column shaft.",d:"This same 300-lb at 18-inch requirement applies to column splices under §1926.756(d)."},
+    {q:"Who must approve repair, replacement, or field modification of anchor rods? [§1926.755(b)(1)]",a:"The project structural engineer of record. Anchor rods shall NOT be repaired, replaced, or field-modified without that approval.",d:"If any anchor rod has been modified, the controlling contractor must provide written notification to the steel erector BEFORE the column is erected."},
+    {q:"How many bolts minimum must be installed per connection before the hoisting line is released from solid web structural members? [§1926.756(a)(1)]",a:"At least 2 bolts per connection, of the same size and strength shown in erection drawings, drawn up wrench-tight.",d:"Exception: diagonal bracing only requires 1 bolt per connection, drawn up wrench-tight. [§1926.756(b)]"},
+    {q:"What is the rule for double connections at columns? [§1926.756(c)(1)]",a:"When two members on opposite sides of a column web share common bolts, at least one bolt with its wrench-tight nut must remain on the FIRST member — unless a shop- or field-attached seat secures the first member.",d:"The double connection seat must be bolted or welded to both the supporting member and the first member before removing the shared bolts."},
+    {q:"What are the perimeter column requirements for safety cables? [§1926.756(e)]",a:"Perimeter columns must extend a minimum of 48 inches above the finished floor, with holes/devices at 42–45 inches above the finished floor and at the midpoint, to allow perimeter safety cable installation.",d:"Cables must be installed as soon as metal decking has been placed on each floor. [§1926.756(e), §1926.760(a)(2)]"},
+    {q:"For open web steel joists spanning 60 feet or LESS at columns: what must happen before releasing the hoisting cable? [§1926.757(a)(3)]",a:"The joist must be designed with sufficient strength so that ONE employee can release the hoisting cable without erection bridging — but both ends must be bolted and the column stabilizer plate engaged.",d:"For joists over 60 ft, joists must be set in tandem with ALL bridging installed before releasing cables. [§1926.757(a)(4)]"},
+    {q:"What are the minimum attachment requirements for 'K' series steel joists? [§1926.757(b)(1)]",a:"Each end must be attached with a minimum of (2) 1/8-inch fillet welds at least 1 inch long, OR (2) 1/2-inch bolts, or the equivalent.",d:"LH and DLH series and joist girders require (2) 1/4-inch fillet welds 2 inches long OR (2) 3/4-inch bolts. [§1926.757(b)(2)]"},
+    {q:"What is the maximum weight of a bundle of joist bridging that can be placed on steel joists? [§1926.757(e)(3)]",a:"1,000 pounds (454 kg) maximum. Must be placed on at least 3 secured joists, within 1 foot of the secured end.",d:"Construction loads are generally not allowed on joists until all bridging is installed/anchored AND all joist-bearing ends are attached. [§1926.757(e)(2)]"},
+    {q:"What is the maximum weight of a bundle of metal decking placed on steel joists? [§1926.757(e)(4)]",a:"4,000 pounds (1,816 kg) maximum — requires: qualified person approval, min 3 joists, both ends attached, at least one row of bridging installed, and documented in site-specific erection plan.",d:"Bundle edge must be placed within 1 foot of the bearing surface of the joist end. [§1926.757(e)(5)]"},
+    {q:"For joists spanning greater than their Table A/B threshold up to 60 feet: what bridging is required before releasing the hoisting cable? [§1926.757(d)(1)]",a:"One row of bolted diagonal erection bridging installed near the midspan of the joist. Cables not released until this bridging is installed and anchored. Only 1 employee allowed on the joist until all other bridging is done.",d:"The erection drawing is the exclusive indicator of proper bridging placement. [§1926.757(d)(6)(ii)]"},
+    {q:"For steel joist spans over 60 ft through 100 ft: what bridging is required? [§1926.757(d)(2)]",a:"Two rows of bolted diagonal erection bridging, installed near the THIRD POINTS of the joist, before releasing hoisting cables. No more than 2 employees on these spans until all bridging is installed.",d:"All rows must be bolted diagonal bridging for spans over 60 ft. [§1926.757(d)(2)(i)]"},
+    {q:"For steel joist spans over 100 ft through 144 ft: what is required? [§1926.757(d)(3)]",a:"ALL bridging must be installed and anchored before hoisting cables are released. No more than 2 employees allowed until all bridging is complete.",d:"Members spanning over 144 ft are governed by structural steel rules in §1926.756, not the joist section."},
+    {q:"For systems-engineered metal buildings, what bolt requirement applies to rigid frames before releasing hoisting equipment? [§1926.758(c)]",a:"50% of the bolts (or the number specified by the manufacturer, whichever is greater) must be installed and tightened on both sides of the web adjacent to each flange.",d:"Systems-engineered metal buildings are governed by §1926.758. Column anchorage (§1926.755) and open web joist (§1926.757) sections do NOT apply. [§1926.758(a)]"},
+    {q:"For systems-engineered metal buildings, where must construction loads be placed? [§1926.758(i)]",a:"Only within a zone within 8 feet of the centerline of the primary support member.",d:"This prevents overloading the purlins or girts which have less load capacity than primary frames. [§1926.758(i)]"},
+  ]},
+  /* ── 4 ─────────────────────────────────────────── */
+  {id:"sub-r-4",title:"Subpart R — Fall Protection",sub:"29 CFR 1926.759–761 · Falling Objects, CDZ, Training",icon:"🦺",color:"#E84040",src:"29 CFR 1926 Subpart R",
+  cards:[
+    {q:"At what height is fall protection required for steel erection workers? [§1926.760(a)(1)]",a:"15 feet or more above a lower level — using guardrails, safety nets, PFAS, positioning device systems, or fall restraint systems.",d:"This is DIFFERENT from general construction (6 ft). Steel erection has a 15-foot trigger. Connectors and CDZ workers have additional rules."},
+    {q:"What are the fall protection rules for 'Connectors' working at 15–30 feet? [§1926.760(b)]",a:"Connectors must (1) be provided with a PFAS, positioning device, or fall restraint and WEAR the equipment (able to tie off), OR be provided with another system. They are NOT required to be tied off between 15–30 ft but must have the equipment.",d:"Above 30 feet (or 2 stories, whichever is less), connectors must be fully protected like all other workers. [§1926.760(b)(1)]"},
+    {q:"What are the maximum dimensions of a Controlled Decking Zone (CDZ)? [§1926.760(c)(3)]",a:"No more than 90 feet WIDE and 90 feet DEEP from any leading edge.",d:"CDZ applies only from 15 to 30 feet above a lower level. Unsecured decking in a CDZ cannot exceed 3,000 sq ft. [§1926.760(c)(5)]"},
+    {q:"What is the maximum area of unsecured metal decking allowed in a CDZ? [§1926.760(c)(5)]",a:"3,000 square feet.",d:"CDZ is for INITIAL placement of decking only. Final deck attachments and shear connector installation are NOT permitted within the CDZ. [§1926.760(c)(7)]"},
+    {q:"How many safety deck attachments are required per panel in a CDZ? [§1926.760(c)(6)]",a:"At least 2 attachments per metal decking panel, installed from the leading edge BACK to the control line.",d:"These are initial safety attachments, not final fasteners. Final deck attachments must be done outside the CDZ. [§1926.760(c)(6)]"},
+    {q:"For a personal fall arrest system, what is the maximum arresting force allowed with a body harness? [Appendix G, §1926.502]",a:"1,800 pounds (8 kN) maximum arresting force when used with a body harness.",d:"With a body belt: 900 lbs (4 kN) max. PFAS must limit free fall to 6 ft, deceleration distance to 3.5 ft. Body belts are NOT acceptable for fall arrest in steel erection. [Appendix G]"},
+    {q:"What anchoring capacity must a PFAS anchorage support? [Appendix G, §1926.502(d)(15)]",a:"At least 5,000 pounds per employee attached, OR designed as part of a complete system maintaining a safety factor of at least 2, under supervision of a qualified person.",d:"PFAS must NOT be attached to guardrail systems or hoisting equipment. [Appendix G §1926.502(d)(23)]"},
+    {q:"What is the rule about falling objects in steel erection? [§1926.759]",a:"(a) All materials, equipment, and tools NOT in use while aloft must be secured against accidental displacement. (b) The controlling contractor must bar other construction below steel erection unless overhead protection is provided.",d:"Tool tethering is required. The controlling contractor has responsibility for protecting workers in areas below steel erection. [§1926.759]"},
+    {q:"What training is required under §1926.761, and who must provide it?",a:"Training must be provided by a qualified person and must cover: fall hazard recognition and identification, use of all fall protection systems, erection/maintenance/disassembly of fall protection, procedures to prevent falls through openings, and Subpart R fall protection requirements.",d:"Special training programs are also required for: multiple lift rigging, connector procedures, and CDZ procedures. [§1926.761(c)]"},
+    {q:"What is the minimum tensile strength of lanyards and vertical lifelines? [Appendix G, §1926.502(d)(9)]",a:"5,000 pounds (22.2 kN) minimum breaking strength.",d:"Self-retracting lifelines limiting free fall to 2 ft or less need only 3,000 lb tensile load capacity. [Appendix G §1926.502(d)(12)]"},
+    {q:"What is a positioning device system, and what is its maximum free fall distance? [Appendix G, §1926.502(e)]",a:"A body belt or harness rigged to support an employee on a vertical surface (column/wall) with both hands free. Maximum free fall distance: 2 feet.",d:"Positioning device anchorage must support twice the potential impact load or 3,000 lbs, whichever is greater. [Appendix G §1926.502(e)(2)]"},
+    {q:"What must happen to fall protection left behind by a steel erector for use by other trades? [§1926.760(e)]",a:"The controlling contractor must (1) direct the steel erector to leave the protection in place, AND (2) inspect and accept control and responsibility of the fall protection before other trades use it.",d:"The steel erector's liability for the fall protection ends once the controlling contractor accepts it. [§1926.760(e)]"},
+  ]},
+  /* ── 5 ─────────────────────────────────────────── */
+  {id:"td9-cosp",title:"Tech Digest No. 9 & AISC COSP",sub:"SJI Joist Handling · AISC Code of Standard Practice",icon:"📐",color:"#3DAA6A",src:"Tech Digest No. 9 (SJI) + AISC Code of Standard Practice",
+  cards:[
+    {q:"How should steel joists be handled and stored on the job site? (Tech Digest No. 9)",a:"Joists must be handled and stored UPRIGHT (on their side) — storing on their side can cause permanent deformation of the top or bottom chord.",d:"Dunnage (blocking) must be placed between layers when stacking. Joists shall not be stored in a manner that causes bending or twisting."},
+    {q:"At what points should lifting slings be attached when hoisting steel joists? (Tech Digest No. 9)",a:"Slings must be attached at PANEL POINTS (the top chord nodes where diagonal web members connect) to avoid introducing bending stresses in the top chord.",d:"Lifting between panel points induces bending that can damage the joist. Spreader bars are required for longer joists to maintain proper angle."},
+    {q:"How many lift points are required for joists under 60 feet? (Tech Digest No. 9)",a:"A minimum of 2 lift points for joists under 60 feet, attached at panel points in the top chord.",d:"Joists 60 feet and longer require a spreader bar and 3 or more lift points to maintain correct rigging geometry."},
+    {q:"What must be done with bridging BEFORE any loads are placed on steel joists? (Tech Digest No. 9 & §1926.757)",a:"All required bridging must be installed and anchored before any construction loads are applied — no loads on unbraced joists.",d:"The only exception is the bridging bundle itself (max 1,000 lbs on 3 joists), which is permitted to stage bridging for installation."},
+    {q:"Who is responsible for the structural design of the project under the AISC Code of Standard Practice (AISC 303)?",a:"The project structural Engineer of Record (EOR) — the registered professional whose seal appears on the structural contract documents.",d:"The EOR is responsible for the design, connection details, and approval of shop drawings. The fabricator prepares shop drawings; the EOR reviews and approves them."},
+    {q:"Who is responsible for temporary bracing during steel erection under AISC COSP?",a:"The Steel Erector is responsible for the stability and safety of the structure during erection, including providing temporary bracing and guying.",d:"Temporary bracing must remain in place until the permanent structure is complete enough to carry erection loads without it."},
+    {q:"What are the erection tolerance limits for column plumbness under AISC COSP?",a:"Columns shall not vary from plumb more than 1/500 of the distance from base to the point of observation — and not more than 1 inch for columns up to 100 feet tall.",d:"For buildings over 100 ft, the 1-inch limit increases incrementally. Tolerances are measured relative to the structure, not from absolute vertical."},
+    {q:"What are the anchor rod placement tolerances under AISC COSP?",a:"Each individual rod: ±1/8 inch from theoretical location. Center of the bolt group: ±1/4 inch from theoretical location.",d:"Anchor rod location errors outside these tolerances may not be repaired without approval of the EOR per §1926.755(b)."},
+    {q:"Who prepares shop drawings under AISC COSP, and who approves them?",a:"The fabricator prepares shop drawings. The project structural Engineer of Record (EOR) reviews and approves them.",d:"Shop drawings show member sizes, connection details, hole patterns, weld sizes, and other fabrication information needed by the fabricator and erector."},
+    {q:"What does 'camber' mean in structural steel fabrication, and how must it be installed?",a:"Camber is a slight upward curvature built into a beam to counteract deflection under load. Beams must be erected with the cambered side UP.",d:"Camber magnitude is specified by the EOR. Cambering is done by cold-bending or heat-cambering in the fabrication shop."},
+    {q:"What mill standard governs the dimensional tolerances of structural steel shapes? (AISC COSP)",a:"ASTM A6 — Standard Specification for General Requirements for Rolled Structural Steel Bars, Plates, Shapes, and Sheet Piling.",d:"Fabricators must work within mill tolerances per ASTM A6 when fitting and assembling structural members."},
+    {q:"Under AISC COSP, what happens after the last piece of steel is set — before final acceptance?",a:"The erector performs a final check to confirm that the structure is plumb and level within tolerance, and that all connections are properly made and inspected.",d:"The controlling contractor and EOR may perform final inspections. Special inspections (per IBC Chapter 17) are conducted by a special inspector."},
+  ]},
+  /* ── 6 ─────────────────────────────────────────── */
+  {id:"aisc-weld",title:"AISC Manual & Modern Welding",sub:"Steel Sections · Bolts · Weld Types · Processes",icon:"🔥",color:"#9B59B6",src:"AISC Manual 15th Ed. + Modern Welding 2013",
+  cards:[
+    {q:"What does the designation 'W12×26' mean for a wide flange section? (AISC Manual)",a:"W = Wide flange. 12 = nominal depth of approximately 12 inches. 26 = weight per linear foot of 26 pounds.",d:"Actual depth varies slightly from the nominal depth. Always consult the AISC Manual tables for actual dimensions, not nominal."},
+    {q:"What are the yield strength (Fy) and tensile strength (Fu) of ASTM A992 steel? (AISC Manual)",a:"A992: Fy = 50 ksi, Fu = 65 ksi. A992 is the standard steel grade specified for wide flange (W) shapes.",d:"A36 (Fy=36 ksi, Fu=58 ksi) is commonly used for plates, angles, and channels. A572 Grade 50 (Fy=50, Fu=65) is also widely used."},
+    {q:"What are the two most common high-strength bolt grades used in structural steel connections? (AISC Manual)",a:"ASTM F3125 Grade A325 (formerly A325) and ASTM F3125 Grade A490 (formerly A490). A325 is the most common; A490 has higher strength.",d:"A325 nominal tensile strength: 120 ksi (for diameters ≤1\"). A490 nominal tensile strength: 150 ksi. A490 bolts cannot be galvanized."},
+    {q:"What are the three installation methods for high-strength bolts? (AISC Manual / RCSC)",a:"(1) Snug-tight — full effort of an ironworker with a spud wrench. (2) Pre-tensioned — minimum 70% of bolt proof load. (3) Slip-critical — specific clamping force to resist shear by friction.",d:"Snug-tight is acceptable for many connections. Pre-tensioned and slip-critical are required for seismic, fatigue, or where slip would be detrimental."},
+    {q:"What is the effective throat of a standard fillet weld? (AISC Manual)",a:"Effective throat = 0.707 × the leg size (for fillet welds in the flat or horizontal position).",d:"The effective throat is the shortest distance from the root of the fillet to the face of the weld. It determines the weld's load-carrying capacity."},
+    {q:"What are the structural steel shape designations? (AISC Manual)",a:"W = Wide flange, S = American Standard Beam, C = American Standard Channel, MC = Miscellaneous Channel, L = Angle, HSS = Hollow Structural Section, M = Miscellaneous shapes.",d:"HSS shapes include round (pipe-like), square, and rectangular hollow sections. All shape properties are tabulated in the AISC Manual."},
+    {q:"What welding process is SMAW and when is it preferred? (Modern Welding 2013)",a:"SMAW = Shielded Metal Arc Welding (stick welding). Preferred for outdoor work, remote locations, and repair welding because it is portable and not affected by wind.",d:"SMAW uses a coated consumable electrode. The coating creates a slag that shields the molten weld pool. Produces slag that must be removed between passes."},
+    {q:"What welding process is FCAW and what makes it suited to structural steel work? (Modern Welding 2013)",a:"FCAW = Flux Cored Arc Welding. Uses a tubular wire with flux inside. High deposition rate, can be used outdoors (self-shielded FCAW), and produces quality welds on structural steel.",d:"FCAW-S (self-shielded) requires no external shielding gas, making it popular on structural steel projects. FCAW-G uses external gas shielding for higher quality."},
+    {q:"What are the four welding positions? (Modern Welding 2013)",a:"1G/1F = Flat (easiest), 2G/2F = Horizontal, 3G/3F = Vertical, 4G/4F = Overhead (most difficult).",d:"Welder qualification tests are position-specific. A 3G qualification typically qualifies the welder for flat and horizontal positions as well."},
+    {q:"Under AWS welding symbol conventions: where does the arrow-side weld symbol appear? (Modern Welding 2013)",a:"BELOW the reference line. The other-side symbol appears ABOVE the reference line.",d:"The arrow points to the joint. The tail (fork) at the end of the reference line is where specifications and welding process are noted."},
+    {q:"What is the difference between a CJP and a PJP groove weld? (Modern Welding 2013)",a:"CJP (Complete Joint Penetration) = weld extends through the full thickness of the connected parts. PJP (Partial Joint Penetration) = weld extends only partway through.",d:"CJP welds are stronger and used in high-stress applications. They typically require special inspection (UT or RT) per IBC Chapter 17."},
+    {q:"What is the purpose of preheat in welding structural steel? (Modern Welding 2013)",a:"Preheat slows the cooling rate of the weld zone, preventing hydrogen-induced cracking (cold cracking) in higher-carbon steels and thicker sections.",d:"Minimum preheat temperatures are specified by AWS D1.1 (Structural Welding Code) based on steel carbon equivalent and thickness."},
+    {q:"What common weld defects should be identified during inspection? (Modern Welding 2013)",a:"Porosity (gas pockets), undercut (groove in base metal alongside weld), overlap (weld metal over base metal without fusion), incomplete fusion, and cracks (most serious defect).",d:"Visual inspection catches surface defects. Ultrasonic testing (UT) and radiographic testing (RT) detect subsurface defects in full-penetration welds."},
+  ]},
+  /* ── 7 ─────────────────────────────────────────── */
+  {id:"ibc-law",title:"IBC 2021 & Business/Law",sub:"Chapter 22 Steel · Inspections · Louisiana LSLBC",icon:"📋",color:"#17A2B8",src:"IBC 2021 + Louisiana LSLBC",
+  cards:[
+    {q:"What standard governs structural steel design per IBC 2021 Chapter 22?",a:"AISC 360 — Specification for Structural Steel Buildings. All structural steel must be designed and fabricated per AISC 360.",d:"IBC §2205.1 references AISC 360. The IBC adopts AISC standards by reference rather than rewriting all the provisions."},
+    {q:"What standard governs steel joist design and installation per IBC 2021?",a:"SJI (Steel Joist Institute) standards — the same standards referenced in Tech Digest No. 9 and OSHA Subpart R.",d:"IBC §2207 governs steel joists. Joist design is done by the manufacturer per SJI specifications; the EOR specifies the loads."},
+    {q:"What IBC chapter covers special inspections for structural steel?",a:"IBC Chapter 17 — Special Inspections and Tests. Special inspections are required for high-strength bolts, structural welds, and steel frame stability during erection.",d:"Special inspections are performed by an approved special inspector hired by the owner, not the contractor."},
+    {q:"What type of special inspection is required for high-strength bolt installation per IBC/AISC?",a:"Continuous special inspection during all pre-tensioned and slip-critical bolt installation. Periodic inspection is acceptable for snug-tight connections.",d:"The special inspector verifies bolt type, size, condition, installation method, and pre-tension level."},
+    {q:"What special inspection is required for complete joint penetration (CJP) welds in structural steel?",a:"Nondestructive testing (NDT) — typically Ultrasonic Testing (UT) or Radiographic Testing (RT) — for CJP welds in high-seismic or demand-critical applications.",d:"Visual inspection alone is not sufficient for CJP welds in critical applications. The EOR specifies which welds require NDT on the contract documents."},
+    {q:"What IBC chapter governs structural design loads (dead, live, wind, seismic)?",a:"IBC Chapter 16 — Structural Design. For wind and seismic loads, Chapter 16 references ASCE 7.",d:"Dead load = permanent construction weight. Live load = occupancy loads per ASCE 7 Tables. Wind and seismic are determined per ASCE 7 procedures."},
+    {q:"What fire resistance rating is typically required for structural steel columns in Type I-A construction per IBC?",a:"3 hours for columns and beams in Type I-A construction.",d:"Fire protection for structural steel includes spray-applied fire resistive materials (SFRM), intumescent coatings, or concrete encasement."},
+    {q:"What is the LSLBC license classification for steel erection work in Louisiana?",a:"Steel Erection and Installation — a subclassification of Building Construction. Covers fabrication, erection, welding, bolting of structural steel, rebar, ornamental iron, metal buildings, metal framing, metal roofing, etc.",d:"Does NOT include steel piping (except terminal connections to tanks). Includes painting, coating, and blasting of steel structures."},
+    {q:"What project value requires an LSLBC commercial contractor license in Louisiana?",a:"$50,000 or more.",d:"Steel Erection and Installation work valued at $50,000+ requires the contractor to hold an LSLBC license. Unlicensed work can result in fines up to 10% of the contract value."},
+    {q:"What is the minimum passing score on the Louisiana trade exam?",a:"70% on both the trade exam and the Business & Law exam.",d:"The trade exam is 80 questions, multiple choice, with a 3-hour time limit. The B&L exam is 50 questions, 2.5 hours, open book. Both administered by PSI Services LLC."},
+    {q:"What is a 'qualifying party' for an LSLBC contractor license?",a:"The individual who passes the required trade and Business & Law exams and whose qualifications are used to obtain the company's contractor license.",d:"The company cannot hold a license without a qualified party. If the qualifying party leaves the company, the license may be revoked unless a replacement qualifier is found."},
+    {q:"What lien filing deadline must subcontractors and suppliers observe under Louisiana's Private Works Act?",a:"45 days from the last date of furnishing labor or materials to the project.",d:"Failing to file within 45 days permanently forfeits lien rights. This is a key exam topic on the Business & Law portion."},
+  ]},
 ];
 
+/* ═══════════════════════════════════════════════════
+   QUIZ — 75 questions drawn from the 6 reference books
+   ═══════════════════════════════════════════════════ */
 const QUIZ = [
-  { q: "What is the minimum passing score on Louisiana contractor exams?", o: ["65%","70%","75%","80%"], a: 1 },
-  { q: "How many questions are on the Louisiana Building Construction trade exam?", o: ["50","65","80","100"], a: 2 },
-  { q: "What project value requires a commercial contractor license in Louisiana?", o: ["$25,000","$40,000","$50,000","$75,000"], a: 2 },
-  { q: "Under the Louisiana Private Works Act, lien claims must be filed within:", o: ["30 days","45 days","60 days","90 days"], a: 1 },
-  { q: "OSHA requires fall protection in general construction at heights of:", o: ["4 feet","5 feet","6 feet","10 feet"], a: 2 },
-  { q: "OSHA Subpart M covers:", o: ["Scaffolding","Electrical safety","Fall protection","Excavation and trenching"], a: 2 },
-  { q: "In concrete, a lower water-cement (w/c) ratio produces:", o: ["More workable mix","Stronger, more durable concrete","Faster initial setting","More air voids"], a: 1 },
-  { q: "'NTS' on a construction drawing means:", o: ["No Trade Stamp","Not to Scale","Normal Tensile Strength","Net Total Square footage"], a: 1 },
-  { q: "How long must you wait to retake a failed Louisiana contractor exam?", o: ["14 days","21 days","30 days","60 days"], a: 2 },
-  { q: "What is the minimum net worth for a Louisiana commercial contractor license?", o: ["$5,000","$10,000","$25,000","$50,000"], a: 1 },
-  { q: "Act 422 (August 2025) expanded licensing requirements for which trade?", o: ["Electrical","Plumbing","Roofing","HVAC"], a: 2 },
-  { q: "A performance bond protects:", o: ["Contractor from non-payment","Owner if the contractor defaults","Subcontractor's lien rights","The bonding company from loss"], a: 1 },
-  { q: "In project scheduling, 'float' means:", o: ["Markup added to the bid","Time a task can slip without delaying the project","Equipment rental buffer days","Profit margin reserve"], a: 1 },
-  { q: "A jack stud (trimmer stud) in wood framing:", o: ["Runs full height between plates","Supports the header above an opening","Acts as fire blocking","Caps the top of a wall"], a: 1 },
-  { q: "ASCE 7 Exposure Category D applies to:", o: ["Dense urban areas","Suburban residential areas","Open flat terrain inland","Coastal areas within 1,500 ft of open water"], a: 3 },
-  { q: "FEMA Zone VE requires buildings to be constructed on:", o: ["Concrete slab on grade","Basement foundations","Open pile or pier foundations","Grade beams with slab"], a: 2 },
-  { q: "Retainage in a construction contract is:", o: ["A fee for submitting late bids","A percentage withheld until project completion","The contractor's markup","Bond and insurance cost"], a: 1 },
-  { q: "A portable ladder must extend how far above a landing surface?", o: ["1 foot","2 feet","3 feet","4 feet"], a: 2 },
-  { q: "The Louisiana Business & Law exam is:", o: ["Closed book, 50 questions, 1 hour","Open book, 50 questions, 2.5 hours","Open book, 80 questions, 3 hours","Closed book, 100 questions"], a: 1 },
-  { q: "Who administers Louisiana contractor trade exams as of August 5, 2025?", o: ["Pearson VUE","Prometric","PSI Services LLC","NASCLA directly"], a: 2 },
-  { q: "'TYP' on a construction drawing means:", o: ["Type of material required","Typical — applies to all similar conditions","Total Yield Point","Temperature and Pressure"], a: 1 },
-  { q: "Scaffolds must support at least how many times their intended load?", o: ["2×","3×","4×","5×"], a: 2 },
-  { q: "A cricket (saddle) on a roof is used to:", o: ["Ventilate the attic space","Divert water around a wide chimney or obstruction","Support the ridge board","Cover a valley flashing"], a: 1 },
-  { q: "A bid bond guarantees that the bidder will:", o: ["Pay all subcontractors","Complete the project on time","Enter into the contract if awarded","Maintain required insurance"], a: 2 },
-  { q: "The minimum roof slope for standard asphalt shingle installation is:", o: ["1:12","2:12","4:12","6:12"], a: 2 },
-
-  /* ── 50 NEW QUESTIONS ── */
-  { q: "What is the Louisiana 'Little Miller Act'?", o: ["Requires bonds on private jobs over $50,000","Requires payment and performance bonds on public projects over $25,000","Limits retainage to 5% on state jobs","Governs mold remediation licensing"], a: 1 },
-  { q: "Under OSHA, excavations deeper than ___ feet require a protective system (shoring, sloping, or trench box).", o: ["3 feet","4 feet","5 feet","6 feet"], a: 2 },
-  { q: "What is Type S mortar primarily used for?", o: ["Above-grade decorative applications","Below-grade and high lateral load applications","Thin-set tile installation","Grouting between pavers"], a: 1 },
-  { q: "What is a wythe in masonry construction?", o: ["A horizontal joint between courses","A single vertical layer of masonry units","The metal tie between wythes","The mortar applied to a brick face"], a: 1 },
-  { q: "What is a lintel in masonry construction?", o: ["A vertical reinforcing bar","A horizontal structural member spanning a door or window opening","A type of mortar joint finish","The base course of a masonry wall"], a: 1 },
-  { q: "What does ACI stand for?", o: ["American Contractor Institute","American Concrete Institute","Accredited Construction Inspection","Associated Contractors of Industry"], a: 1 },
-  { q: "What is the primary purpose of control joints in a concrete slab?", o: ["To allow rebar to expand","To create a weak plane that controls where cracking occurs","To provide drainage","To anchor the slab to the footing"], a: 1 },
-  { q: "What is the minimum ground clearance for wood floor joists above grade per IRC?", o: ["12 inches","18 inches","24 inches","36 inches"], a: 1 },
-  { q: "What is GFCI protection?", o: ["A ground fault circuit interrupter that shuts off power when a ground fault is detected","A type of circuit breaker rated for outdoor use only","A surge protector for major appliances","A lightning arrestor for electrical panels"], a: 0 },
-  { q: "Under OSHA, the minimum safe distance for equipment operating near power lines up to 50kV is:", o: ["5 feet","10 feet","15 feet","25 feet"], a: 1 },
-  { q: "What is the maximum riser height for a residential stairway per IRC?", o: ["6-3/4 inches","7-3/4 inches","8-1/4 inches","9 inches"], a: 1 },
-  { q: "What is the minimum tread depth for a residential stairway per IRC?", o: ["8 inches","9 inches","10 inches","11 inches"], a: 2 },
-  { q: "What is the minimum slope for positive drainage away from a building foundation per IRC?", o: ["2 inches in first 10 feet","6 inches in first 10 feet","12 inches in first 10 feet","1 inch per foot"], a: 1 },
-  { q: "Rebar labeled as '#4' has a nominal diameter of:", o: ["1/4 inch","3/8 inch","1/2 inch","5/8 inch"], a: 2 },
-  { q: "What is the difference between dead load and live load?", o: ["Dead = temporary loads, live = permanent","Dead = permanent weight of structure, live = variable weight from occupants and use","Dead = wind and seismic, live = gravity","Dead = below grade, live = above grade"], a: 1 },
-  { q: "What is thermal bridging?", o: ["A roof detail connecting two dissimilar roof assemblies","Heat loss through a conductive material that bypasses insulation, such as at studs or headers","A type of radiant floor heating","The transfer of heat between HVAC ducts"], a: 1 },
-  { q: "What is NFPA 70?", o: ["The life safety code for means of egress","The National Electrical Code — the standard for electrical wiring and installations","The fire sprinkler design standard","The standard for fire extinguisher placement"], a: 1 },
-  { q: "What is the purpose of a silt fence on a Louisiana construction site?", o: ["To mark property boundaries","To control sediment runoff from disturbed soil during construction","To provide wind screening for workers","To separate the public from the job site"], a: 1 },
-  { q: "What is a punchlist?", o: ["A list of workers on the project","A list of minor deficiencies to be corrected before final payment","A schedule of material deliveries","A log of safety violations"], a: 1 },
-  { q: "What is a setback requirement?", o: ["The minimum distance a structure must be from a property line or feature","The amount of time before retainage is released","The minimum depth for foundation footings","A required break time for workers on hot days"], a: 0 },
-  { q: "What is the purpose of anchor bolts in wood-frame construction?", o: ["To connect roof rafters to the ridge board","To attach the wood sill plate to the concrete foundation","To tie double top plates together at corners","To fasten OSB sheathing to studs"], a: 1 },
-  { q: "What is the Louisiana LSLBC license renewal period?", o: ["Every 6 months","Annually on December 31","Every 2 years","Every 3 years"], a: 1 },
-  { q: "What is a load-bearing wall?", o: ["Any wall taller than 8 feet","A wall that supports structural loads from above and transfers them to the foundation","An exterior wall with more than 50% window area","A wall that separates two fire compartments"], a: 1 },
-  { q: "What does 'on center' (OC) mean in construction?", o: ["Measurement from the face of one member to the face of the next","Measurement from the center of one member to the center of the next","The midpoint of a structural span","The center of a building footprint"], a: 1 },
-  { q: "What is the purpose of weep holes in a retaining wall?", o: ["To allow inspection of rebar placement","To drain water from behind the wall and reduce hydrostatic pressure","To provide ventilation for drainage aggregate","To create attachment points for wall ties"], a: 1 },
-  { q: "What is a pre-construction conference used for?", o: ["Finalizing the contract price with the owner","Reviewing schedule, submittals, safety, and communication protocols before work begins","Interviewing subcontractors for selection","Obtaining the building permit"], a: 1 },
-  { q: "Under OSHA, the permissible noise exposure limit at 90 dBA is:", o: ["2 hours per day","4 hours per day","8 hours per day","As long as ear protection is worn"], a: 2 },
-  { q: "What is a mechanic's lien?", o: ["A lien filed by equipment rental companies only","A legal claim against a property by a contractor or supplier who has not been paid","A government lien for unpaid taxes on a property","A lien filed by a surety after a bond claim"], a: 1 },
-  { q: "Type I Portland cement is best described as:", o: ["High early strength for cold weather","General purpose cement for most construction","Sulfate-resistant for soil contact","Low heat of hydration for mass concrete"], a: 1 },
-  { q: "What is the handrail height requirement above stair nosings per IRC?", o: ["28 to 32 inches","30 to 36 inches","34 to 38 inches","36 to 42 inches"], a: 2 },
-  { q: "What is a grading plan?", o: ["A drawing showing the structural steel grade specifications","A site plan showing existing and proposed ground elevations and drainage","A drawing showing concrete mix design grades","A plan showing lumber species and grade for framing"], a: 1 },
-  { q: "What is a submittal log?", o: ["A daily log of materials delivered to the site","A tracking document for shop drawings, product data, and samples and their approval status","A log of subcontractor payments","A daily safety inspection record"], a: 1 },
-  { q: "What is 'substantial performance' in Louisiana contract law?", o: ["When 50% of the work is complete","When the contractor has performed all essential elements even if minor deficiencies remain","When the owner accepts the project in writing","When the final inspection is passed"], a: 1 },
-  { q: "What is the purpose of a temporary erosion control plan (SWPPP) on a Louisiana job site?", o: ["To manage hazardous material storage","To prevent stormwater pollution from construction site runoff — required by LDEQ","To control dust from concrete cutting","To protect adjacent property from construction noise"], a: 1 },
-  { q: "What is the difference between a general contractor and a subcontractor?", o: ["GCs work on commercial projects, subs work on residential","GC holds the prime contract with the owner; subcontractors are hired by the GC for specific trades","GCs must be licensed; subcontractors do not need a license","GCs supply materials; subcontractors supply labor only"], a: 1 },
-  { q: "What is the minimum clear width of a residential exit stairway per IRC?", o: ["30 inches","32 inches","36 inches","42 inches"], a: 2 },
-  { q: "What is the purpose of a building permit?", o: ["To provide proof of contractor insurance","To ensure construction complies with codes and to create a public record of construction","To register the contractor's license with the municipality","To authorize the contractor to hire subcontractors"], a: 1 },
-  { q: "What is a soffit in construction?", o: ["The top surface of a concrete beam","The underside of an architectural element such as an overhang, beam, or stair","A metal flashing at a roof edge","A vent strip in a wood-frame floor system"], a: 1 },
-  { q: "What is the maximum spacing for control joints in a 4-inch thick concrete slab?", o: ["5 to 6 feet","8 to 12 feet","15 to 20 feet","25 feet"], a: 1 },
-  { q: "What is 'Exposure D' under ASCE 7, and what Louisiana construction does it affect?", o: ["The lightest wind exposure for dense urban areas","The highest wind exposure for coastal areas — affects parishes within 1,500 ft of open water requiring stronger wind design","A seismic exposure category for soft soils","A flood exposure category for Zone VE properties"], a: 1 },
-  { q: "Under the Louisiana Private Works Act, who has the right to file a lien?", o: ["Only the prime contractor","Contractors, subcontractors, laborers, and material suppliers who furnished work or materials","Only licensed contractors","Only parties with a direct contract with the owner"], a: 1 },
-  { q: "What is the standard minimum footing width for a single-story wood-frame house on average soil?", o: ["8 inches","12 inches","16 inches","24 inches"], a: 2 },
-  { q: "What is a valley on a roof?", o: ["The peak where two roof slopes meet","The internal angle where two roof slopes meet, directing water toward the eave","A horizontal projection on the front of a roof","The flat section at the top of a mansard roof"], a: 1 },
-  { q: "What is OSHA Subpart P?", o: ["Fall protection","Personal protective equipment","Excavation and trenching standards","Scaffolding"], a: 2 },
-  { q: "What is the purpose of a bond beam in masonry construction?", o: ["A decorative course of contrasting brick","A horizontal reinforced masonry course that distributes loads and ties the wall together","The mortar joint below the first course of block","A metal channel used to align masonry courses"], a: 1 },
-  { q: "In Louisiana, what is required before a contractor can begin work on a project over $50,000?", o: ["A notarized contract only","A valid LSLBC commercial contractor license and a signed contract","A building permit only","A performance bond only"], a: 1 },
-  { q: "What is the purpose of a vapor retarder on the warm side of insulation in Louisiana?", o: ["To increase the R-value of the insulation","To prevent moisture from condensing within the wall assembly","To provide a fire barrier behind the drywall","To block radon gas migration"], a: 1 },
-  { q: "What does 'means and methods' refer to in construction?", o: ["The materials and finishes specified by the architect","The contractor's chosen procedures and techniques for accomplishing the work","The contract payment schedule","The project quality control plan"], a: 1 },
-  { q: "What is a Certificate of Insurance (COI)?", o: ["A bond guaranteeing project completion","A document proving a contractor has the required insurance coverage in effect","A government certification of the contractor's license","A warranty for materials installed on the project"], a: 1 },
-  { q: "What is the minimum header size over a 4-foot opening in a load-bearing wood-frame wall (single story)?", o: ["2 - 2×4s","2 - 2×6s","2 - 2×8s","2 - 2×10s"], a: 2 },
-  { q: "What is 'right of way' in construction?", o: ["The contractor's legal right to access the job site","A strip of land over which someone has a legal right to pass or use for utilities","The owner's right to reject non-conforming work","The right of a subcontractor to stop work for non-payment"], a: 1 },
+  // ── Subpart R Scope & Definitions ──
+  {q:"Before steel erection begins, the controlling contractor must provide written notification that concrete has reached what percentage of design compressive strength? [§1926.752(a)]",o:["50%","65%","75%","90%"],a:2,src:"29 CFR 1926 §1926.752"},
+  {q:"What is the minimum number of anchor rods required per column under Subpart R? [§1926.755(a)(1)]",o:["2","3","4","6"],a:2,src:"29 CFR 1926 §1926.755"},
+  {q:"At what height above a lower level does fall protection become required for steel erection workers? [§1926.760(a)(1)]",o:["6 feet","10 feet","15 feet","30 feet"],a:2,src:"29 CFR 1926 §1926.760"},
+  {q:"What is the maximum width AND depth of a Controlled Decking Zone (CDZ)? [§1926.760(c)(3)]",o:["50 ft × 50 ft","75 ft × 75 ft","90 ft × 90 ft","100 ft × 100 ft"],a:2,src:"29 CFR 1926 §1926.760"},
+  {q:"A 'Critical Lift' under Subpart R is defined as a lift that exceeds what percentage of the crane's rated capacity? [§1926.751]",o:["50%","65%","75%","85%"],a:2,src:"29 CFR 1926 §1926.751"},
+  {q:"How many members maximum may be hoisted in a multiple lift? [§1926.753(e)(1)(ii)]",o:["3","4","5","6"],a:2,src:"29 CFR 1926 §1926.753"},
+  {q:"In a multiple lift, members must be rigged at least how far apart? [§1926.753(e)(4)(iii)]",o:["3 feet","5 feet","7 feet","10 feet"],a:2,src:"29 CFR 1926 §1926.753"},
+  {q:"How many bolts minimum must be installed per connection before releasing the hoisting line from solid web structural members? [§1926.756(a)(1)]",o:["1","2","3","4"],a:1,src:"29 CFR 1926 §1926.756"},
+  {q:"Each column anchor rod assembly must be designed to resist an eccentric gravity load of 300 lbs located how far from the column face? [§1926.755(a)(2)]",o:["12 inches","15 inches","18 inches","24 inches"],a:2,src:"29 CFR 1926 §1926.755"},
+  {q:"What is the maximum weight of a bridging bundle that can be placed on steel joists? [§1926.757(e)(3)]",o:["500 lbs","750 lbs","1,000 lbs","2,000 lbs"],a:2,src:"29 CFR 1926 §1926.757"},
+  {q:"What is the maximum weight of a metal decking bundle that can be placed on steel joists under the exception in §1926.757(e)(4)?",o:["1,000 lbs","2,000 lbs","4,000 lbs","6,000 lbs"],a:2,src:"29 CFR 1926 §1926.757"},
+  {q:"For joists spanning 60 ft through 100 ft, how many rows of bolted diagonal erection bridging are required? [§1926.757(d)(2)]",o:["1 row at midspan","2 rows at third points","3 rows evenly spaced","All bridging before release"],a:1,src:"29 CFR 1926 §1926.757"},
+  {q:"For joists spanning over 100 ft through 144 ft, when may hoisting cables be released? [§1926.757(d)(3)]",o:["After 1 row of bridging at midspan","After 2 rows at third points","After ALL bridging is installed and anchored","After both ends are attached only"],a:2,src:"29 CFR 1926 §1926.757"},
+  {q:"Perimeter columns must extend minimum how far above the finished floor to allow perimeter safety cable installation? [§1926.756(e)(1)]",o:["24 inches","36 inches","42 inches","48 inches"],a:3,src:"29 CFR 1926 §1926.756"},
+  {q:"Holes or devices for perimeter safety cables must be at what height above the finished floor? [§1926.756(e)(2)]",o:["30–36 inches","36–42 inches","42–45 inches","45–48 inches"],a:2,src:"29 CFR 1926 §1926.756"},
+  {q:"In a multi-story structure, the maximum unfinished bolting/welding above the uppermost secured floor is: [§1926.754(b)(2)]",o:["2 floors or 24 ft, whichever is less","4 floors or 48 ft, whichever is less","6 floors or 60 ft, whichever is less","8 floors or 80 ft, whichever is less"],a:1,src:"29 CFR 1926 §1926.754"},
+  {q:"A planked/decked floor or safety nets must be maintained within how far below erection work? [§1926.754(b)(3)]",o:["1 story or 15 ft, whichever is less","2 stories or 30 ft, whichever is less","3 stories or 40 ft, whichever is less","4 stories or 48 ft, whichever is less"],a:1,src:"29 CFR 1926 §1926.754"},
+  {q:"Covers for roof and floor openings must support without failure: [§1926.754(e)(3)(i)]",o:["The actual expected load only","1.5× the weight of employees and materials","2× the weight of employees, equipment, and materials","3× the live load"],a:2,src:"29 CFR 1926 §1926.754"},
+  {q:"A 'Decking Hole' under Subpart R is defined as a gap greater than 2 inches and less than: [§1926.751]",o:["6 inches","8 inches","10 inches","12 inches"],a:3,src:"29 CFR 1926 §1926.751"},
+  {q:"An 'Opening' under Subpart R is a gap in a floor or roof that is at least: [§1926.751]",o:["6 inches in least dimension","12 inches in least dimension","18 inches in least dimension","24 inches in least dimension"],a:1,src:"29 CFR 1926 §1926.751"},
+  {q:"The maximum unsecured decking area within a CDZ is: [§1926.760(c)(5)]",o:["1,000 sq ft","2,000 sq ft","3,000 sq ft","5,000 sq ft"],a:2,src:"29 CFR 1926 §1926.760"},
+  {q:"A personal fall arrest system anchorage must be capable of supporting: [Appendix G §1926.502(d)(15)]",o:["1,800 lbs per employee","3,000 lbs per employee","5,000 lbs per employee","10,000 lbs per employee"],a:2,src:"29 CFR 1926 Appendix G"},
+  {q:"The maximum arresting force on an employee using a body HARNESS in a PFAS is: [Appendix G §1926.502(d)(16)]",o:["900 lbs (4 kN)","1,800 lbs (8 kN)","3,000 lbs (13.3 kN)","5,000 lbs (22.2 kN)"],a:1,src:"29 CFR 1926 Appendix G"},
+  {q:"A positioning device system must prevent an employee from free-falling more than: [Appendix G §1926.502(e)(1)]",o:["1 foot","2 feet","3 feet","6 feet"],a:1,src:"29 CFR 1926 Appendix G"},
+  {q:"The minimum breaking strength of lanyards and vertical lifelines is: [Appendix G §1926.502(d)(9)]",o:["1,800 lbs","3,000 lbs","5,000 lbs","10,000 lbs"],a:2,src:"29 CFR 1926 Appendix G"},
+  {q:"During a double connection at a column, what must remain on the first member at all times? [§1926.756(c)(1)]",o:["A temporary clip","At least one bolt with wrench-tight nut","A field-welded seat","Two bolts wrench-tight"],a:1,src:"29 CFR 1926 §1926.756"},
+  {q:"For diagonal bracing (solid web), the minimum number of bolts per connection before hoisting release is: [§1926.756(b)]",o:["1 bolt","2 bolts","3 bolts","Per erection drawing"],a:0,src:"29 CFR 1926 §1926.756"},
+  {q:"Safety deck attachments in a CDZ must include at least how many attachments per metal decking panel? [§1926.760(c)(6)]",o:["1","2","3","4"],a:1,src:"29 CFR 1926 §1926.760"},
+  {q:"Cranes used in steel erection must be visually inspected by a competent person: [§1926.753(c)(1)]",o:["Once a week","At the start of each shift","Monthly","After each lift"],a:1,src:"29 CFR 1926 §1926.753"},
+  {q:"Rigging in steel erection must be inspected each shift by: [§1926.753(c)(2)]",o:["Any ironworker","The crane operator","A qualified rigger","A competent person"],a:2,src:"29 CFR 1926 §1926.753"},
+  // ── Systems-Engineered Metal Buildings ──
+  {q:"For rigid frames in systems-engineered metal buildings, what must be done before releasing hoisting equipment? [§1926.758(c)]",o:["Install all bolts on one flange","Install 50% of bolts on both sides of web adjacent to each flange","Install at least 2 bolts per connection","Install all bolts and tighten fully"],a:1,src:"29 CFR 1926 §1926.758"},
+  {q:"Construction loads in systems-engineered metal buildings may only be placed within how far from the centerline of a primary support member? [§1926.758(i)]",o:["4 feet","6 feet","8 feet","10 feet"],a:2,src:"29 CFR 1926 §1926.758"},
+  // ── K Series Joist Attachments ──
+  {q:"Each end of a 'K' series steel joist must be attached with a minimum of: [§1926.757(b)(1)]",o:["One 1/8-inch fillet weld 1 inch long","Two 1/8-inch fillet welds 1 inch long OR two 1/2-inch bolts","Two 1/4-inch fillet welds 2 inches long OR two 3/4-inch bolts","Four tack welds or four 1/2-inch bolts"],a:1,src:"29 CFR 1926 §1926.757"},
+  {q:"Each end of 'LH' and 'DLH' series joists and joist girders must be attached with: [§1926.757(b)(2)]",o:["Two 1/8-inch fillet welds 1 inch long OR two 1/2-inch bolts","Two 3/16-inch fillet welds 1 inch long OR two 5/8-inch bolts","Two 1/4-inch fillet welds 2 inches long OR two 3/4-inch bolts","Two 5/16-inch fillet welds 2 inches long OR two 7/8-inch bolts"],a:2,src:"29 CFR 1926 §1926.757"},
+  // ── Tech Digest No. 9 / SJI ──
+  {q:"To avoid damage when lifting steel joists, rigging slings should be attached at: (Tech Digest No. 9)",o:["The center of each joist","The quarter points of the joist","Panel points on the top chord","At any convenient location along the chord"],a:2,src:"Tech Digest No. 9 (SJI)"},
+  {q:"How should steel joists be stored on the job site to prevent permanent deformation? (Tech Digest No. 9)",o:["Flat on their sides stacked without dunnage","Upright (on their bearing ends) with dunnage between layers","Flat with the top chord up, no dunnage required","Hung from the crane to keep them straight"],a:1,src:"Tech Digest No. 9 (SJI)"},
+  {q:"When hoisting joists 60 feet and longer, what rigging device is required? (Tech Digest No. 9)",o:["Double choker hitches","A spreader bar with 3 or more lift points","A single center-pick attachment","Two cranes working in tandem"],a:1,src:"Tech Digest No. 9 (SJI)"},
+  // ── AISC COSP ──
+  {q:"Under AISC Code of Standard Practice, who is responsible for temporary bracing during steel erection?",o:["The controlling contractor","The project structural engineer of record","The steel fabricator","The steel erector"],a:3,src:"AISC Code of Standard Practice (AISC 303)"},
+  {q:"Column erection tolerance under AISC COSP: columns shall not vary from plumb more than:",o:["1/100 of height, max 1 inch","1/250 of height, max 1 inch","1/500 of height, max 1 inch","1/1000 of height, max 1 inch"],a:2,src:"AISC Code of Standard Practice (AISC 303)"},
+  {q:"Under AISC COSP, anchor rod group center placement tolerance from theoretical location is:",o:["±1/16 inch","±1/8 inch","±1/4 inch","±1/2 inch"],a:2,src:"AISC Code of Standard Practice (AISC 303)"},
+  {q:"The dimensional tolerances for structural steel shapes (W, S, C, L, etc.) are governed by which ASTM standard? (AISC COSP)",o:["ASTM A36","ASTM A6","ASTM A325","ASTM A992"],a:1,src:"AISC Code of Standard Practice (AISC 303)"},
+  {q:"When must a cambered beam be installed? (AISC COSP)",o:["With the camber pointing downward","With the camber pointing upward","Either direction is acceptable","As directed by the ironworker"],a:1,src:"AISC Code of Standard Practice (AISC 303)"},
+  // ── AISC Manual ──
+  {q:"A W18×97 wide flange section weighs approximately: (AISC Manual)",o:["18 lbs/ft","97 lbs/ft","115 lbs/ft","18 kips per foot"],a:1,src:"AISC Manual 15th Edition"},
+  {q:"ASTM A992 steel, used for most wide flange shapes, has a yield strength (Fy) of: (AISC Manual)",o:["36 ksi","46 ksi","50 ksi","65 ksi"],a:2,src:"AISC Manual 15th Edition"},
+  {q:"ASTM A36 steel is most commonly used for: (AISC Manual)",o:["Wide flange (W) shapes","Plates, angles, and channels","Hollow structural sections (HSS)","High-strength tension rods"],a:1,src:"AISC Manual 15th Edition"},
+  {q:"The effective throat of a fillet weld with a 1/2-inch leg size is: (AISC Manual)",o:["0.250 inch","0.354 inch","0.500 inch","0.707 inch"],a:1,src:"AISC Manual 15th Edition"},
+  {q:"ASTM F3125 Grade A325 bolts have a nominal tensile strength of approximately: (AISC Manual)",o:["90 ksi","105 ksi","120 ksi","150 ksi"],a:2,src:"AISC Manual 15th Edition"},
+  {q:"'Snug-tight' bolt installation is defined as: (AISC Manual / RCSC)",o:["Half the specified pre-tension","Full effort of an ironworker using a standard spud wrench","The torque specified in the RCSC tables","When the bolt cannot be turned by hand"],a:1,src:"AISC Manual 15th Edition / RCSC"},
+  // ── Modern Welding ──
+  {q:"SMAW stands for: (Modern Welding 2013)",o:["Submerged Metal Arc Welding","Shielded Metal Arc Welding","Structural Metal Arc Welding","Semi-automatic Metal Arc Welding"],a:1,src:"Modern Welding 2013"},
+  {q:"FCAW stands for: (Modern Welding 2013)",o:["Flux Core Arc Welding — self-shielded or gas-shielded","Friction Cutting and Welding","Flat and Cross-position Arc Welding","Fused Carbon Arc Welding"],a:0,src:"Modern Welding 2013"},
+  {q:"Which welding process uses a non-consumable tungsten electrode and is known for high quality, precision welds? (Modern Welding 2013)",o:["SMAW","GMAW","FCAW","GTAW (TIG)"],a:3,src:"Modern Welding 2013"},
+  {q:"SAW (Submerged Arc Welding) is best suited for: (Modern Welding 2013)",o:["Field welding overhead","Outdoor structural repairs in wind","High-deposition automated fabrication shop welding in the flat position","Vertical structural steel welding in the field"],a:2,src:"Modern Welding 2013"},
+  {q:"On a welding symbol, the arrow-side weld symbol is placed: (Modern Welding 2013 / AWS A2.4)",o:["Above the reference line","Below the reference line","At the tail of the reference line","At the arrow end"],a:1,src:"Modern Welding 2013"},
+  {q:"A CJP groove weld: (Modern Welding 2013)",o:["Extends partway through the base metal","Extends through the FULL thickness of the connected parts","Is the same as a fillet weld","Requires no nondestructive testing"],a:1,src:"Modern Welding 2013"},
+  {q:"Preheating structural steel before welding primarily prevents: (Modern Welding 2013)",o:["Porosity in the weld","Hydrogen-induced (cold) cracking","Undercut at the weld toe","Weld spatter on adjacent surfaces"],a:1,src:"Modern Welding 2013"},
+  {q:"Which weld defect is considered the MOST serious and must be repaired? (Modern Welding 2013)",o:["Porosity","Undercut","Overlap","Cracks"],a:3,src:"Modern Welding 2013"},
+  {q:"The 4G welding position is: (Modern Welding 2013)",o:["Flat","Horizontal","Vertical","Overhead"],a:3,src:"Modern Welding 2013"},
+  {q:"SMAW is preferred for outdoor structural steel work because: (Modern Welding 2013)",o:["It is the fastest welding process","It produces no slag","It is portable and wind-resistant — no external shielding gas required","It produces the highest quality welds"],a:2,src:"Modern Welding 2013"},
+  // ── IBC 2021 ──
+  {q:"IBC 2021 Chapter 22 requires structural steel to be designed per: (IBC 2021)",o:["ASTM A6","AISC 303","AISC 360","AWS D1.1"],a:2,src:"IBC 2021 Chapter 22"},
+  {q:"IBC 2021 Chapter 22 requires steel joists to conform to standards published by: (IBC 2021)",o:["AISC","ASTM","SJI (Steel Joist Institute)","AWS"],a:2,src:"IBC 2021 Chapter 22"},
+  {q:"Special inspections for structural steel are required by IBC: (IBC 2021)",o:["Chapter 14","Chapter 16","Chapter 17","Chapter 22"],a:2,src:"IBC 2021"},
+  {q:"For structural steel in Type I-A construction, what fire resistance rating is typically required for columns? (IBC 2021)",o:["1 hour","2 hours","3 hours","4 hours"],a:2,src:"IBC 2021"},
+  {q:"Dead load in IBC Chapter 16 is defined as: (IBC 2021)",o:["All occupant and furniture loads","The weight of permanent construction — structure, walls, floors, roofing, fixed equipment","Wind and seismic forces","Variable loads from snow and rain"],a:1,src:"IBC 2021 Chapter 16"},
+  {q:"For wind and seismic design loads, IBC Chapter 16 references which standard? (IBC 2021)",o:["ASCE 7","ASTM A6","AISC 360","AWS D1.1"],a:0,src:"IBC 2021 Chapter 16"},
+  // ── Louisiana Business & Law ──
+  {q:"The Louisiana Steel Erection and Installation license is a subclassification of: (LSLBC)",o:["Mechanical Construction","Heavy Construction","Building Construction","Specialty Construction"],a:2,src:"Louisiana LSLBC"},
+  {q:"Steel erection work in Louisiana requires an LSLBC license for projects valued at: (LSLBC)",o:["$10,000 or more","$25,000 or more","$50,000 or more","$75,000 or more"],a:2,src:"Louisiana LSLBC"},
+  {q:"Who must pass the exam to qualify a company for an LSLBC Steel Erection license? (LSLBC)",o:["Any employee of the company","The company owner only","The designated qualifying party","The project manager"],a:2,src:"Louisiana LSLBC"},
+  {q:"Lien claims under Louisiana's Private Works Act must be filed within: (Louisiana Private Works Act)",o:["30 days","45 days","60 days","90 days"],a:1,src:"Louisiana Private Works Act"},
+  {q:"The Louisiana LSLBC trade exam requires a minimum score of: (LSLBC)",o:["65%","70%","75%","80%"],a:1,src:"Louisiana LSLBC"},
+  {q:"Anchor rods may NOT be repaired, replaced, or field-modified without approval from: [§1926.755(b)(1)]",o:["The controlling contractor","The OSHA area director","The project structural engineer of record","The steel erector's competent person"],a:2,src:"29 CFR 1926 §1926.755"},
+  {q:"Steel joists and steel joist girders shall NOT be used as anchorage points for a fall arrest system unless: [§1926.757(a)(9)]",o:["The joist is LH series or larger","Written approval is obtained from a qualified person","The joist span is less than 40 feet","All bridging is installed and anchored"],a:1,src:"29 CFR 1926 §1926.757"},
+  {q:"Final deck attachments and shear connector installation in a CDZ: [§1926.760(c)(7)]",o:["May be performed anywhere in the CDZ","Must be performed from the leading edge only","Are NOT permitted within the CDZ","Require only one attachment per panel"],a:2,src:"29 CFR 1926 §1926.760"},
+  {q:"The maximum length of a steel joist governed by §1926.757 (Open Web Steel Joists) is: [§1926.751]",o:["60 feet","100 feet","120 feet","144 feet"],a:3,src:"29 CFR 1926 §1926.751"},
+  {q:"Who has overall responsibility for barring other construction below steel erection unless overhead protection is provided? [§1926.759(b)]",o:["The steel erector","The project structural engineer of record","The controlling contractor","The safety officer"],a:2,src:"29 CFR 1926 §1926.759"},
 ];
 
-/* ─── CONSTANTS ─────────────────────────────────────────────── */
-const C = {
-  bg: "#0F1923", panel: "#1B2E4A", border: "#2A4060",
-  text: "#E8EDF2", muted: "#8FA0B0", gold: "#C9A227",
-};
+/* ─── COLORS ─────────────────────────────────────── */
+const C={bg:"#0D1B2A",panel:"#132338",border:"#1E3A5F",text:"#E8EDF2",muted:"#7A95B0",gold:"#C9A227"};
 
-/* ─── APP ────────────────────────────────────────────────────── */
-function App() {
-  const [screen, setScreen] = useState("home");
-  const [selMod, setSelMod] = useState(null);
-  const [cardIdx, setCardIdx] = useState(0);
-  const [flipped, setFlipped] = useState(false);
-  const [mastered, setMastered] = useState({});
-  const [done, setDone] = useState({});
-  const [quizIdx, setQuizIdx] = useState(0);
-  const [selAns, setSelAns] = useState(null);
-  const [answered, setAnswered] = useState(false);
-  const [results, setResults] = useState([]);
+/* ─── APP ─────────────────────────────────────────── */
+function App(){
+  const [screen,setScreen]=useState("home");
+  const [selMod,setSelMod]=useState(null);
+  const [cardIdx,setCardIdx]=useState(0);
+  const [flipped,setFlipped]=useState(false);
+  const [mastered,setMastered]=useState({});
+  const [done,setDone]=useState({});
+  const [quizIdx,setQuizIdx]=useState(0);
+  const [selAns,setSelAns]=useState(null);
+  const [answered,setAnswered]=useState(false);
+  const [results,setResults]=useState([]);
 
-  const mod = selMod !== null ? MODULES[selMod] : null;
-  const card = mod ? mod.cards[cardIdx] : null;
-  const totalCards = MODULES.reduce((s, m) => s + m.cards.length, 0);
-  const masteredCount = Object.keys(mastered).length;
-  const quizScore = results.filter(r => r.ok).length;
-  const quizPct = results.length > 0 ? Math.round((quizScore / QUIZ.length) * 100) : 0;
-  const quizPassed = quizPct >= 70;
+  const mod=selMod!==null?MODULES[selMod]:null;
+  const card=mod?mod.cards[cardIdx]:null;
+  const totalCards=MODULES.reduce((s,m)=>s+m.cards.length,0);
+  const masteredCount=Object.keys(mastered).length;
+  const quizScore=results.filter(r=>r.ok).length;
+  const pct=results.length>0?Math.round((quizScore/QUIZ.length)*100):0;
+  const passed=pct>=70;
 
-  const goHome = () => setScreen("home");
-  const openModule = (i) => { setSelMod(i); setScreen("module"); };
-  const startCards = () => { setCardIdx(0); setFlipped(false); setScreen("cards"); };
-  const flipCard = () => setFlipped(f => !f);
+  function openMod(i){setSelMod(i);setScreen("module");}
+  function startCards(){setCardIdx(0);setFlipped(false);setScreen("cards");}
+  function goNext(){if(cardIdx<mod.cards.length-1){setCardIdx(c=>c+1);setFlipped(false);}else{setDone(d=>({...d,[mod.id]:true}));setScreen("module");}}
+  function goPrev(){if(cardIdx>0){setCardIdx(c=>c-1);setFlipped(false);}}
+  function markMastered(){setMastered(m=>({...m,[`${selMod}-${cardIdx}`]:true}));goNext();}
+  function startQuiz(){setQuizIdx(0);setSelAns(null);setAnswered(false);setResults([]);setScreen("quiz");}
+  function pickAns(i){if(answered)return;setSelAns(i);setAnswered(true);}
+  function nextQ(){
+    const r={q:QUIZ[quizIdx].q,sel:selAns,ans:QUIZ[quizIdx].a,src:QUIZ[quizIdx].src,ok:selAns===QUIZ[quizIdx].a};
+    const nr=[...results,r];
+    if(quizIdx<QUIZ.length-1){setResults(nr);setQuizIdx(i=>i+1);setSelAns(null);setAnswered(false);}
+    else{setResults(nr);setScreen("results");}
+  }
 
-  const goNext = () => {
-    if (cardIdx < mod.cards.length - 1) { setCardIdx(c => c + 1); setFlipped(false); }
-    else { setDone(d => ({ ...d, [mod.id]: true })); setScreen("module"); }
-  };
-  const goPrev = () => { if (cardIdx > 0) { setCardIdx(c => c - 1); setFlipped(false); } };
-  const markMastered = () => { setMastered(m => ({ ...m, [`${selMod}-${cardIdx}`]: true })); goNext(); };
+  const isMastered=mod?!!mastered[`${selMod}-${cardIdx}`]:false;
+  const navBar={background:C.panel,padding:"13px 20px",borderBottom:`2px solid ${C.border}`,display:"flex",alignItems:"center",gap:12,position:"sticky",top:0,zIndex:10};
+  const backBtn={background:"none",border:"none",color:C.gold,fontSize:28,lineHeight:1,padding:0,cursor:"pointer"};
+  const pb=(pct,color)=>(<div style={{height:4,background:C.border}}><div style={{height:"100%",width:`${pct}%`,background:color,transition:"width 0.35s ease"}}/></div>);
 
-  const startQuiz = () => { setQuizIdx(0); setSelAns(null); setAnswered(false); setResults([]); setScreen("quiz"); };
-  const pickAns = (i) => { if (answered) return; setSelAns(i); setAnswered(true); };
-  const nextQ = () => {
-    const r = { q: QUIZ[quizIdx].q, sel: selAns, ans: QUIZ[quizIdx].a, ok: selAns === QUIZ[quizIdx].a };
-    const nr = [...results, r];
-    if (quizIdx < QUIZ.length - 1) { setResults(nr); setQuizIdx(i => i + 1); setSelAns(null); setAnswered(false); }
-    else { setResults(nr); setScreen("results"); }
-  };
-
-  const isMastered = mod ? !!mastered[`${selMod}-${cardIdx}`] : false;
-  const cardProg = mod ? (cardIdx / mod.cards.length) * 100 : 0;
-  const quizProg = (quizIdx / QUIZ.length) * 100;
-
-  /* ── shared styles ── */
-  const navBar = { background: C.panel, padding: "13px 20px", borderBottom: `2px solid ${C.border}`, display: "flex", alignItems: "center", gap: 12, position: "sticky", top: 0, zIndex: 10 };
-  const backBtn = { background: "none", border: "none", color: C.gold, fontSize: 28, lineHeight: 1, padding: 0, cursor: "pointer", display: "flex", alignItems: "center" };
-  const progressBar = (pct, color) => (
-    <div style={{ height: 4, background: C.border }}>
-      <div style={{ height: "100%", width: `${pct}%`, background: color, transition: "width 0.35s ease" }} />
-    </div>
-  );
-  const primaryBtn = (color, label, onClick, style = {}) => (
-    <button onClick={onClick} style={{ background: color, border: "none", color: "#0F1923", borderRadius: 10, padding: "14px 0", fontSize: 14, fontWeight: 800, cursor: "pointer", flex: 1, ...style }}>{label}</button>
-  );
-  const outlineBtn = (label, onClick, disabled = false) => (
-    <button onClick={onClick} disabled={disabled} style={{ background: C.panel, border: `1px solid ${C.border}`, color: disabled ? "#4A6A8A" : C.text, borderRadius: 10, padding: "14px 0", fontSize: 14, fontWeight: 600, cursor: disabled ? "default" : "pointer", flex: 1, opacity: disabled ? 0.45 : 1 }}>{label}</button>
-  );
-
-  /* ═══ HOME ═══════════════════════════════════════════════════ */
-  if (screen === "home") return (
-    <div style={{ background: C.bg, minHeight: "100vh", color: C.text, paddingBottom: 56 }}>
-      {/* Hero */}
-      <div style={{ background: "linear-gradient(145deg,#1A2E48 0%,#0F1923 100%)", borderBottom: `3px solid ${C.gold}`, padding: "36px 20px 28px" }}>
-        <div style={{ maxWidth: 700, margin: "0 auto" }}>
-          <div style={{ fontSize: 11, letterSpacing: "0.2em", color: C.gold, fontWeight: 700, textTransform: "uppercase", marginBottom: 10 }}>LSLBC Exam Prep · 2026</div>
-          <h1 style={{ margin: 0, fontSize: "clamp(22px,5vw,34px)", fontWeight: 900, lineHeight: 1.2 }}>
-            Louisiana Contractor&nbsp;
-            <span style={{ color: C.gold }}>License Study Course</span>
-          </h1>
-          <p style={{ color: C.muted, fontSize: 14, lineHeight: 1.65, marginTop: 12, maxWidth: 560 }}>
-            Complete exam prep for the Louisiana State Licensing Board for Contractors. Covers all tested topics for the Business &amp; Law and Building Construction trade exams.
-          </p>
-          {/* Stats */}
-          <div style={{ display: "flex", gap: 24, marginTop: 22, flexWrap: "wrap" }}>
-            {[[totalCards, "Flashcards"], [MODULES.length, "Modules"], [QUIZ.length, "Quiz Questions"], [masteredCount, "Mastered"]].map(([v, l]) => (
-              <div key={l}>
-                <div style={{ fontSize: 30, fontWeight: 900, color: C.gold, lineHeight: 1 }}>{v}</div>
-                <div style={{ fontSize: 11, color: C.muted, textTransform: "uppercase", letterSpacing: "0.1em", marginTop: 2 }}>{l}</div>
-              </div>
+  /* HOME */
+  if(screen==="home") return(
+    <div style={{background:C.bg,minHeight:"100vh",color:C.text,paddingBottom:56}}>
+      <div style={{background:"linear-gradient(145deg,#0E2340 0%,#0D1B2A 100%)",borderBottom:`3px solid ${C.gold}`,padding:"36px 20px 28px"}}>
+        <div style={{maxWidth:700,margin:"0 auto"}}>
+          <div style={{fontSize:11,letterSpacing:"0.2em",color:C.gold,fontWeight:700,textTransform:"uppercase",marginBottom:10}}>Louisiana LSLBC · 2026</div>
+          <h1 style={{margin:0,fontSize:"clamp(20px,5vw,32px)",fontWeight:900,lineHeight:1.2}}>Steel Erection &amp; Installation<br/><span style={{color:C.gold}}>Trade Exam Study Course</span></h1>
+          <p style={{color:C.muted,fontSize:13,lineHeight:1.65,marginTop:12,maxWidth:560}}>Built from your 6 exam books: <strong style={{color:C.text}}>29 CFR 1926 Subpart R · IBC 2021 · Tech Digest No. 9 · AISC Code of Standard Practice · AISC Manual 15th Ed. · Modern Welding 2013</strong></p>
+          <div style={{display:"flex",gap:24,marginTop:20,flexWrap:"wrap"}}>
+            {[[totalCards,"Flashcards"],[MODULES.length,"Modules"],[QUIZ.length,"Quiz Questions"],[masteredCount,"Mastered"]].map(([v,l])=>(
+              <div key={l}><div style={{fontSize:28,fontWeight:900,color:C.gold,lineHeight:1}}>{v}</div><div style={{fontSize:11,color:C.muted,textTransform:"uppercase",letterSpacing:"0.1em",marginTop:2}}>{l}</div></div>
             ))}
           </div>
         </div>
       </div>
-
-      <div style={{ maxWidth: 700, margin: "22px auto 0", padding: "0 16px" }}>
-        {/* Quick Facts */}
-        <div style={{ background: C.panel, borderRadius: 14, padding: "16px 20px", border: `1px solid ${C.border}`, marginBottom: 22 }}>
-          <div style={{ fontSize: 12, fontWeight: 700, color: C.gold, textTransform: "uppercase", letterSpacing: "0.15em", marginBottom: 12 }}>📋 Exam Quick Facts</div>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "7px 20px", fontSize: 13, color: C.muted }}>
-            {[["Passing score","70%"],["Trade exam","80 Qs · 3 hrs"],["B&L exam","50 Qs · 2.5 hrs (open book)"],["Exam fee","$175 per exam (PSI)"],["Retake wait","30 days"],["Net worth req.","$10,000 min"],["Lien deadline","45 days (Private Works Act)"],["Background check","$60 financial investigation"]].map(([k,v]) => (
-              <div key={k}>✓ {k}: <strong style={{ color: C.text }}>{v}</strong></div>
+      <div style={{maxWidth:700,margin:"20px auto 0",padding:"0 16px"}}>
+        <div style={{background:C.panel,borderRadius:12,padding:"14px 18px",border:`1px solid ${C.border}`,marginBottom:20}}>
+          <div style={{fontSize:11,fontWeight:700,color:C.gold,textTransform:"uppercase",letterSpacing:"0.15em",marginBottom:10}}>📚 Your 6 Reference Books</div>
+          <div style={{display:"flex",flexDirection:"column",gap:5,fontSize:13,color:C.muted}}>
+            {["1. 29 CFR Part 1926 — OSHA Construction Safety Standards (Subpart R = Steel Erection)","2. International Building Code (IBC) 2021","3. Technical Digest No. 9 — Handling and Erection of Steel Joists and Joist Girders, 3rd Ed.","4. Code of Standard Practice for Steel Buildings and Bridges (AISC 303)","5. Manual of Steel Construction, 15th Edition (AISC Manual)","6. Modern Welding, 2013"].map(b=>(
+              <div key={b} style={{padding:"6px 0",borderBottom:`1px solid ${C.border}`}}><span style={{color:C.text,fontWeight:600}}>{b}</span></div>
             ))}
           </div>
         </div>
-
-        {/* Modules */}
-        <div style={{ fontSize: 12, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.15em", color: C.gold, marginBottom: 12 }}>Study Modules</div>
-        {MODULES.map((m, i) => (
-          <div key={m.id} onClick={() => openModule(i)} className="fade-in" style={{ background: C.panel, borderRadius: 13, padding: "15px 18px", border: `1px solid ${done[m.id] ? m.color : C.border}`, marginBottom: 9, cursor: "pointer", display: "flex", alignItems: "center", gap: 14 }}>
-            <div style={{ fontSize: 28, width: 38, textAlign: "center", flexShrink: 0 }}>{m.icon}</div>
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ fontWeight: 700, fontSize: 15, marginBottom: 2 }}>{m.title}</div>
-              <div style={{ fontSize: 12, color: C.muted }}>{m.sub}</div>
-              <div style={{ fontSize: 11, color: m.color, marginTop: 4 }}>{m.cards.length} flashcards</div>
+        <div style={{fontSize:12,fontWeight:700,textTransform:"uppercase",letterSpacing:"0.15em",color:C.gold,marginBottom:12}}>Study Modules</div>
+        {MODULES.map((m,i)=>(
+          <div key={m.id} onClick={()=>openMod(i)} className="fu" style={{background:C.panel,borderRadius:12,padding:"14px 16px",border:`1px solid ${done[m.id]?m.color:C.border}`,marginBottom:8,cursor:"pointer",display:"flex",alignItems:"center",gap:12}}>
+            <div style={{fontSize:26,width:36,textAlign:"center",flexShrink:0}}>{m.icon}</div>
+            <div style={{flex:1,minWidth:0}}>
+              <div style={{fontWeight:700,fontSize:14,marginBottom:2}}>{m.title}</div>
+              <div style={{fontSize:12,color:C.muted}}>{m.sub}</div>
+              <div style={{fontSize:11,color:m.color,marginTop:3}}>{m.cards.length} cards · {m.src}</div>
             </div>
-            {done[m.id] && <span style={{ fontSize: 17 }}>✅</span>}
-            <div style={{ color: "#4A6A8A", fontSize: 22 }}>›</div>
+            {done[m.id]&&<span style={{fontSize:16}}>✅</span>}
+            <div style={{color:"#2A4060",fontSize:22}}>›</div>
           </div>
         ))}
-
-        {/* Quiz CTA */}
-        <div onClick={startQuiz} style={{ background: `linear-gradient(135deg, ${C.gold}, #9A7010)`, borderRadius: 13, padding: "18px 22px", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: 6 }}>
+        <div onClick={startQuiz} style={{background:`linear-gradient(135deg,${C.gold},#9A7010)`,borderRadius:12,padding:"18px 20px",cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"space-between",marginTop:4}}>
           <div>
-            <div style={{ fontWeight: 900, fontSize: 17, color: "#0F1923" }}>🎯 Full Practice Quiz</div>
-            <div style={{ fontSize: 13, color: "#3D2800", marginTop: 3 }}>{QUIZ.length} questions · pass/fail at 70%</div>
+            <div style={{fontWeight:900,fontSize:16,color:"#0D1B2A"}}>🎯 Full Practice Quiz</div>
+            <div style={{fontSize:13,color:"#3D2800",marginTop:2}}>{QUIZ.length} questions — all from your 6 reference books</div>
           </div>
-          <div style={{ fontSize: 26, color: "#0F1923" }}>›</div>
+          <div style={{fontSize:24,color:"#0D1B2A"}}>›</div>
         </div>
       </div>
     </div>
   );
 
-  /* ═══ MODULE VIEW ════════════════════════════════════════════ */
-  if (screen === "module" && mod) return (
-    <div style={{ background: C.bg, minHeight: "100vh", color: C.text, paddingBottom: 56 }}>
+  /* MODULE VIEW */
+  if(screen==="module"&&mod) return(
+    <div style={{background:C.bg,minHeight:"100vh",color:C.text,paddingBottom:56}}>
       <div style={navBar}>
-        <button onClick={goHome} style={backBtn}>‹</button>
-        <div style={{ flex: 1 }}>
-          <div style={{ fontWeight: 700, fontSize: 15 }}>{mod.icon} {mod.title}</div>
-          <div style={{ fontSize: 12, color: C.muted }}>{mod.sub}</div>
+        <button onClick={()=>setScreen("home")} style={backBtn}>‹</button>
+        <div style={{flex:1}}>
+          <div style={{fontWeight:700,fontSize:14}}>{mod.icon} {mod.title}</div>
+          <div style={{fontSize:11,color:C.muted}}>{mod.sub}</div>
         </div>
       </div>
-      <div style={{ maxWidth: 700, margin: "22px auto 0", padding: "0 16px" }}>
-        <div style={{ background: C.panel, borderRadius: 13, padding: 20, border: `2px solid ${mod.color}`, marginBottom: 20 }}>
-          <div style={{ fontSize: 44, fontWeight: 900, color: mod.color, lineHeight: 1 }}>{mod.cards.length}</div>
-          <div style={{ fontSize: 14, color: C.muted, marginBottom: 18 }}>Flashcards in this module</div>
-          <button onClick={startCards} style={{ background: mod.color, border: "none", color: "#0F1923", fontWeight: 800, borderRadius: 10, padding: "14px 0", fontSize: 15, cursor: "pointer", width: "100%" }}>Study Flashcards →</button>
+      <div style={{maxWidth:700,margin:"20px auto 0",padding:"0 16px"}}>
+        <div style={{background:C.panel,borderRadius:12,padding:18,border:`2px solid ${mod.color}`,marginBottom:18}}>
+          <div style={{fontSize:11,color:C.muted,marginBottom:4,textTransform:"uppercase",letterSpacing:"0.1em"}}>Source: {mod.src}</div>
+          <div style={{fontSize:40,fontWeight:900,color:mod.color,lineHeight:1}}>{mod.cards.length}</div>
+          <div style={{fontSize:13,color:C.muted,marginBottom:16}}>Flashcards in this module</div>
+          <button onClick={startCards} style={{background:mod.color,border:"none",color:"#0D1B2A",fontWeight:800,borderRadius:10,padding:"13px 0",fontSize:15,cursor:"pointer",width:"100%"}}>Study Flashcards →</button>
         </div>
-        <div style={{ fontSize: 12, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.15em", color: mod.color, marginBottom: 12 }}>All Cards</div>
-        {mod.cards.map((c, i) => (
-          <div key={i} style={{ background: C.panel, borderRadius: 11, padding: "14px 16px", marginBottom: 10, border: `1px solid ${C.border}` }}>
-            <div style={{ fontSize: 11, color: "#4A6A8A", marginBottom: 4 }}>Q{i + 1}</div>
-            <div style={{ fontWeight: 600, fontSize: 14, marginBottom: 6 }}>{c.q}</div>
-            <div style={{ fontSize: 13, color: C.gold, fontWeight: 700 }}>A: {c.a}</div>
-            {c.d && <div style={{ fontSize: 12, color: C.muted, marginTop: 6, lineHeight: 1.6 }}>{c.d}</div>}
+        <div style={{fontSize:11,fontWeight:700,textTransform:"uppercase",letterSpacing:"0.15em",color:mod.color,marginBottom:10}}>All Cards</div>
+        {mod.cards.map((c,i)=>(
+          <div key={i} style={{background:C.panel,borderRadius:10,padding:"13px 15px",marginBottom:9,border:`1px solid ${C.border}`}}>
+            <div style={{fontSize:10,color:"#2A4060",marginBottom:4}}>Q{i+1}</div>
+            <div style={{fontWeight:600,fontSize:13,marginBottom:5}}>{c.q}</div>
+            <div style={{fontSize:13,color:C.gold,fontWeight:700}}>A: {c.a}</div>
+            {c.d&&<div style={{fontSize:12,color:C.muted,marginTop:5,lineHeight:1.55}}>{c.d}</div>}
           </div>
         ))}
       </div>
     </div>
   );
 
-  /* ═══ FLASHCARDS ═════════════════════════════════════════════ */
-  if (screen === "cards" && mod && card) return (
-    <div style={{ background: C.bg, minHeight: "100vh", color: C.text }}>
-      <div style={navBar}>
-        <button onClick={() => { setScreen("module"); setFlipped(false); }} style={backBtn}>‹</button>
-        <div style={{ flex: 1 }}>
-          <div style={{ fontSize: 14, fontWeight: 700 }}>{mod.icon} {mod.title}</div>
-          <div style={{ fontSize: 11, color: C.muted }}>{cardIdx + 1} of {mod.cards.length}</div>
-        </div>
-        {isMastered && <span style={{ fontSize: 13, color: C.gold }}>⭐ Mastered</span>}
-      </div>
-      {progressBar(cardProg, mod.color)}
-      <div style={{ padding: "26px 16px", maxWidth: 660, margin: "0 auto" }}>
-        {/* Card */}
-        <div className="flip-card" onClick={flipCard} style={{ background: flipped ? "#152A1E" : C.panel, border: `2px solid ${flipped ? "#2E7D32" : mod.color}`, borderRadius: 18, padding: "28px 22px", minHeight: 200, cursor: "pointer", display: "flex", flexDirection: "column", justifyContent: "center" }}>
-          <div style={{ fontSize: 10, letterSpacing: "0.22em", color: flipped ? "#4CAF50" : mod.color, fontWeight: 700, textTransform: "uppercase", marginBottom: 14 }}>
-            {flipped ? "✓ ANSWER" : "? QUESTION — Tap to flip"}
-          </div>
-          {!flipped
-            ? <div className="fade-in" style={{ fontSize: "clamp(15px,3.5vw,19px)", fontWeight: 600, lineHeight: 1.6 }}>{card.q}</div>
-            : <div className="fade-in">
-                <div style={{ fontSize: "clamp(16px,3.5vw,20px)", fontWeight: 800, color: C.gold, lineHeight: 1.45, marginBottom: 12 }}>{card.a}</div>
-                {card.d && <div style={{ fontSize: 13, color: C.muted, lineHeight: 1.65, borderTop: `1px solid ${C.border}`, paddingTop: 12 }}>{card.d}</div>}
-              </div>
-          }
-        </div>
-        {/* Buttons */}
-        <div style={{ display: "flex", gap: 10, marginTop: 18 }}>
-          {outlineBtn("← Back", goPrev, cardIdx === 0)}
-          {flipped && !isMastered && (
-            <button onClick={markMastered} style={{ flex: 1, background: "#152A1E", border: "1px solid #2E7D32", color: "#4CAF50", borderRadius: 10, padding: "14px 0", fontSize: 13, fontWeight: 700, cursor: "pointer" }}>⭐ Got It</button>
-          )}
-          {primaryBtn(mod.color, cardIdx === mod.cards.length - 1 ? "Finish ✓" : "Next →", goNext)}
-        </div>
-        <div style={{ textAlign: "center", marginTop: 10, fontSize: 12, color: "#4A6A8A" }}>Tap the card to reveal the answer</div>
-      </div>
-    </div>
-  );
-
-  /* ═══ QUIZ ═══════════════════════════════════════════════════ */
-  if (screen === "quiz") {
-    const q = QUIZ[quizIdx];
-    const runningScore = results.filter(r => r.ok).length;
-    return (
-      <div style={{ background: C.bg, minHeight: "100vh", color: C.text }}>
+  /* FLASHCARDS */
+  if(screen==="cards"&&mod&&card){
+    const prog=(cardIdx/mod.cards.length)*100;
+    return(
+      <div style={{background:C.bg,minHeight:"100vh",color:C.text}}>
         <div style={navBar}>
-          <button onClick={goHome} style={backBtn}>‹</button>
-          <div style={{ flex: 1 }}>
-            <div style={{ fontSize: 14, fontWeight: 700 }}>🎯 Practice Quiz</div>
-            <div style={{ fontSize: 11, color: C.muted }}>Question {quizIdx + 1} of {QUIZ.length}</div>
+          <button onClick={()=>{setScreen("module");setFlipped(false);}} style={backBtn}>‹</button>
+          <div style={{flex:1}}>
+            <div style={{fontSize:13,fontWeight:700}}>{mod.icon} {mod.title}</div>
+            <div style={{fontSize:11,color:C.muted}}>{cardIdx+1} of {mod.cards.length}</div>
           </div>
-          <div style={{ fontSize: 14, color: C.gold, fontWeight: 700 }}>{runningScore}/{quizIdx}</div>
+          {isMastered&&<span style={{fontSize:12,color:C.gold}}>⭐ Mastered</span>}
         </div>
-        {progressBar(quizProg, C.gold)}
-        <div style={{ maxWidth: 660, margin: "26px auto 0", padding: "0 16px" }}>
-          <div style={{ fontSize: 11, color: C.muted, marginBottom: 10, textTransform: "uppercase", letterSpacing: "0.1em" }}>Question {quizIdx + 1}</div>
-          <div className="fade-in" style={{ fontSize: "clamp(15px,3.5vw,19px)", fontWeight: 700, lineHeight: 1.6, marginBottom: 24 }}>{q.q}</div>
-          <div style={{ display: "flex", flexDirection: "column", gap: 11 }}>
-            {q.o.map((opt, i) => {
-              let bg = C.panel, border = C.border, col = C.text;
-              if (answered) {
-                if (i === q.a) { bg = "#152A1E"; border = "#2E7D32"; col = "#4CAF50"; }
-                else if (i === selAns && i !== q.a) { bg = "#2A1218"; border = "#7B2C3A"; col = "#CF6679"; }
-              } else if (selAns === i) { bg = "#1B3060"; border = "#4A6ACA"; }
-              return (
-                <button key={i} onClick={() => pickAns(i)} className="ans-btn" style={{ background: bg, border: `2px solid ${border}`, color: col, borderRadius: 11, padding: "14px 16px", textAlign: "left", fontSize: 14, fontWeight: 600, cursor: answered ? "default" : "pointer", lineHeight: 1.45 }}>
-                  <span style={{ opacity: 0.5, marginRight: 10 }}>{["A","B","C","D"][i]}.</span>
-                  {opt}
-                  {answered && i === q.a && " ✓"}
-                  {answered && i === selAns && i !== q.a && " ✗"}
-                </button>
-              );
+        {pb(prog,mod.color)}
+        <div style={{padding:"24px 16px",maxWidth:660,margin:"0 auto"}}>
+          <div className="card-flip" onClick={()=>setFlipped(f=>!f)} style={{background:flipped?"#0E2A18":C.panel,border:`2px solid ${flipped?"#2E7D32":mod.color}`,borderRadius:16,padding:"26px 20px",minHeight:210,cursor:"pointer",display:"flex",flexDirection:"column",justifyContent:"center"}}>
+            <div style={{fontSize:10,letterSpacing:"0.22em",color:flipped?"#4CAF50":mod.color,fontWeight:700,textTransform:"uppercase",marginBottom:12}}>{flipped?"✓ ANSWER":"? QUESTION — Tap to flip"}</div>
+            {!flipped
+              ?<div className="fu" style={{fontSize:"clamp(14px,3.5vw,18px)",fontWeight:600,lineHeight:1.6}}>{card.q}</div>
+              :<div className="fu">
+                <div style={{fontSize:"clamp(15px,3.5vw,19px)",fontWeight:800,color:C.gold,lineHeight:1.45,marginBottom:10}}>{card.a}</div>
+                {card.d&&<div style={{fontSize:12,color:C.muted,lineHeight:1.6,borderTop:`1px solid ${C.border}`,paddingTop:10}}>{card.d}</div>}
+              </div>
+            }
+          </div>
+          <div style={{display:"flex",gap:10,marginTop:16}}>
+            <button onClick={goPrev} disabled={cardIdx===0} style={{flex:1,background:C.panel,border:`1px solid ${C.border}`,color:cardIdx===0?"#2A4060":C.text,borderRadius:10,padding:"13px 0",fontSize:14,fontWeight:600,cursor:cardIdx===0?"default":"pointer",opacity:cardIdx===0?0.4:1}}>← Back</button>
+            {flipped&&!isMastered&&<button onClick={markMastered} style={{flex:1,background:"#0E2A18",border:"1px solid #2E7D32",color:"#4CAF50",borderRadius:10,padding:"13px 0",fontSize:13,fontWeight:700,cursor:"pointer"}}>⭐ Got It</button>}
+            <button onClick={goNext} style={{flex:1,background:mod.color,border:"none",color:"#0D1B2A",borderRadius:10,padding:"13px 0",fontSize:14,fontWeight:800,cursor:"pointer"}}>{cardIdx===mod.cards.length-1?"Finish ✓":"Next →"}</button>
+          </div>
+          <div style={{textAlign:"center",marginTop:8,fontSize:11,color:"#2A4060"}}>Tap card to reveal answer</div>
+        </div>
+      </div>
+    );
+  }
+
+  /* QUIZ */
+  if(screen==="quiz"){
+    const q=QUIZ[quizIdx];
+    const run=results.filter(r=>r.ok).length;
+    return(
+      <div style={{background:C.bg,minHeight:"100vh",color:C.text}}>
+        <div style={navBar}>
+          <button onClick={()=>setScreen("home")} style={backBtn}>‹</button>
+          <div style={{flex:1}}>
+            <div style={{fontSize:13,fontWeight:700}}>🎯 Practice Quiz</div>
+            <div style={{fontSize:11,color:C.muted}}>Q {quizIdx+1} of {QUIZ.length}</div>
+          </div>
+          <div style={{fontSize:13,color:C.gold,fontWeight:700}}>{run}/{quizIdx}</div>
+        </div>
+        {pb((quizIdx/QUIZ.length)*100,C.gold)}
+        <div style={{maxWidth:660,margin:"24px auto 0",padding:"0 16px"}}>
+          <div style={{fontSize:10,color:C.muted,marginBottom:6,textTransform:"uppercase",letterSpacing:"0.1em"}}>Source: {q.src}</div>
+          <div className="fu" style={{fontSize:"clamp(14px,3.5vw,18px)",fontWeight:700,lineHeight:1.6,marginBottom:22}}>{q.q}</div>
+          <div style={{display:"flex",flexDirection:"column",gap:10}}>
+            {q.o.map((opt,i)=>{
+              let bg=C.panel,border=C.border,col=C.text;
+              if(answered){if(i===q.a){bg="#0E2A18";border="#2E7D32";col="#4CAF50";}else if(i===selAns&&i!==q.a){bg="#2A0E0E";border="#7B2C2C";col="#CF6679";}}
+              else if(selAns===i){bg="#0E2040";border="#3A6ACA";}
+              return(<button key={i} onClick={()=>pickAns(i)} className="ans-btn" style={{background:bg,border:`2px solid ${border}`,color:col,borderRadius:10,padding:"13px 15px",textAlign:"left",fontSize:14,fontWeight:600,cursor:answered?"default":"pointer",lineHeight:1.45}}>
+                <span style={{opacity:0.5,marginRight:9}}>{["A","B","C","D"][i]}.</span>{opt}
+                {answered&&i===q.a&&" ✓"}
+                {answered&&i===selAns&&i!==q.a&&" ✗"}
+              </button>);
             })}
           </div>
-          {answered && (
-            <button onClick={nextQ} style={{ width: "100%", marginTop: 18, background: C.gold, border: "none", color: "#0F1923", borderRadius: 11, padding: "15px 0", fontSize: 15, fontWeight: 900, cursor: "pointer" }}>
-              {quizIdx < QUIZ.length - 1 ? "Next Question →" : "See Results ✓"}
-            </button>
-          )}
+          {answered&&<button onClick={nextQ} style={{width:"100%",marginTop:16,background:C.gold,border:"none",color:"#0D1B2A",borderRadius:10,padding:"14px 0",fontSize:15,fontWeight:900,cursor:"pointer"}}>{quizIdx<QUIZ.length-1?"Next Question →":"See Results ✓"}</button>}
         </div>
       </div>
     );
   }
 
-  /* ═══ RESULTS ════════════════════════════════════════════════ */
-  if (screen === "results") {
-    const wrong = results.filter(r => !r.ok);
-    return (
-      <div style={{ background: C.bg, minHeight: "100vh", color: C.text, paddingBottom: 64 }}>
-        <div style={navBar}>
-          <div style={{ fontWeight: 700, fontSize: 16 }}>Quiz Results</div>
-        </div>
-        <div style={{ maxWidth: 660, margin: "32px auto 0", padding: "0 16px", textAlign: "center" }}>
-          <div style={{ fontSize: 86, fontWeight: 900, color: quizPassed ? "#4CAF50" : "#CF6679", lineHeight: 1 }}>{quizPct}%</div>
-          <div style={{ fontSize: 22, fontWeight: 900, marginTop: 8 }}>{quizPassed ? "🎉 Passed!" : "📚 Keep Studying"}</div>
-          <div style={{ color: C.muted, fontSize: 14, marginTop: 6, marginBottom: 24 }}>
-            {quizScore} of {QUIZ.length} correct · Need {Math.ceil(QUIZ.length * 0.7)} correct to pass (70%)
-          </div>
-          {!quizPassed && (
-            <div style={{ background: C.panel, borderRadius: 13, border: `1px solid ${C.border}`, padding: "14px 18px", marginBottom: 22, fontSize: 14, color: C.muted, textAlign: "left" }}>
-              💡 <strong style={{ color: C.text }}>Top areas to review:</strong> Louisiana-specific rules (45-day lien deadline, Act 422, FEMA flood zones), OSHA fall protection height (6 ft), exam format (70% to pass, 30-day retake wait), and open-book B&L format.
-            </div>
-          )}
-          {/* Wrong answers */}
-          {wrong.length > 0 && (
-            <div style={{ textAlign: "left", marginBottom: 24 }}>
-              <div style={{ fontSize: 12, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.15em", color: C.gold, marginBottom: 12 }}>Review Wrong Answers ({wrong.length})</div>
-              {wrong.map((r, i) => {
-                const orig = QUIZ.find(q => q.q === r.q);
-                return (
-                  <div key={i} style={{ background: C.panel, border: "1px solid #3A1B1B", borderRadius: 11, padding: 14, marginBottom: 10 }}>
-                    <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 7 }}>{r.q}</div>
-                    <div style={{ fontSize: 13, color: "#CF6679" }}>✗ Your answer: {orig?.o[r.sel] ?? "—"}</div>
-                    <div style={{ fontSize: 13, color: "#4CAF50", marginTop: 3 }}>✓ Correct: {orig?.o[r.ans]}</div>
-                  </div>
-                );
-              })}
-            </div>
-          )}
-          {wrong.length === 0 && <div style={{ color: "#4CAF50", fontSize: 16, fontWeight: 800, marginBottom: 24 }}>🏆 Perfect score — zero wrong answers!</div>}
-          <div style={{ display: "flex", gap: 12 }}>
-            {primaryBtn(C.gold, "Retake Quiz", startQuiz)}
-            {outlineBtn("Back to Study", goHome)}
+  /* RESULTS */
+  if(screen==="results"){
+    const wrong=results.filter(r=>!r.ok);
+    return(
+      <div style={{background:C.bg,minHeight:"100vh",color:C.text,paddingBottom:64}}>
+        <div style={navBar}><div style={{fontWeight:700,fontSize:15}}>Quiz Results</div></div>
+        <div style={{maxWidth:660,margin:"28px auto 0",padding:"0 16px",textAlign:"center"}}>
+          <div style={{fontSize:80,fontWeight:900,color:passed?"#4CAF50":"#CF6679",lineHeight:1}}>{pct}%</div>
+          <div style={{fontSize:22,fontWeight:900,marginTop:8}}>{passed?"🎉 Passed!":"📚 Keep Studying"}</div>
+          <div style={{color:C.muted,fontSize:14,marginTop:6,marginBottom:22}}>{quizScore} of {QUIZ.length} correct · Need {Math.ceil(QUIZ.length*0.7)} to pass (70%)</div>
+          {!passed&&<div style={{background:C.panel,borderRadius:12,border:`1px solid ${C.border}`,padding:"14px 16px",marginBottom:20,fontSize:13,color:C.muted,textAlign:"left"}}>
+            💡 <strong style={{color:C.text}}>Key numbers to review:</strong> 75% concrete strength before erection · 4 anchor bolts per column · 300 lb at 18" · 15 ft fall protection trigger · 2 bolts per connection · CDZ max 90×90 ft · 1,000 lb bridging bundle · 4,000 lb decking bundle · Joists 60–100 ft: 2 bridging rows at third points.
+          </div>}
+          {wrong.length>0&&(<div style={{textAlign:"left",marginBottom:22}}>
+            <div style={{fontSize:11,fontWeight:700,textTransform:"uppercase",letterSpacing:"0.15em",color:C.gold,marginBottom:10}}>Review Wrong Answers ({wrong.length})</div>
+            {wrong.map((r,i)=>{
+              const orig=QUIZ.find(q=>q.q===r.q);
+              return(<div key={i} style={{background:C.panel,border:"1px solid #3A1818",borderRadius:10,padding:13,marginBottom:9}}>
+                <div style={{fontSize:10,color:C.muted,marginBottom:4}}>{r.src}</div>
+                <div style={{fontSize:13,fontWeight:600,marginBottom:6}}>{r.q}</div>
+                <div style={{fontSize:13,color:"#CF6679"}}>✗ Your answer: {orig?.o[r.sel]??"—"}</div>
+                <div style={{fontSize:13,color:"#4CAF50",marginTop:2}}>✓ Correct: {orig?.o[r.ans]}</div>
+              </div>);
+            })}
+          </div>)}
+          {wrong.length===0&&<div style={{color:"#4CAF50",fontSize:15,fontWeight:800,marginBottom:22}}>🏆 Perfect score!</div>}
+          <div style={{display:"flex",gap:12}}>
+            <button onClick={startQuiz} style={{flex:1,background:C.gold,border:"none",color:"#0D1B2A",borderRadius:10,padding:"13px 0",fontSize:14,fontWeight:800,cursor:"pointer"}}>Retake Quiz</button>
+            <button onClick={()=>setScreen("home")} style={{flex:1,background:C.panel,border:`1px solid ${C.border}`,color:C.text,borderRadius:10,padding:"13px 0",fontSize:14,fontWeight:600,cursor:"pointer"}}>Back to Study</button>
           </div>
         </div>
       </div>
     );
   }
-
   return null;
 }
 
-ReactDOM.render(<App />, document.getElementById("root"));
+ReactDOM.render(<App/>,document.getElementById("root"));
 </script>
 </body>
 </html>
